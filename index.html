@@ -84,23 +84,23 @@
     .btn-wa-outline:hover { background: #DCFCE7; border-color: #22C55E; transform: translateY(-1px); }
     .btn-sm { padding: 8px 16px; font-size: 0.84rem; border-radius: 10px; }
 
-    /* ===== NAVBAR ===== */
-    .navbar {
-      position: sticky; top: 0; z-index: 50;
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
+    /* ===== MINIMAL TOP BRAND (NO STICKY NAVBAR) ===== */
+    .top-brand {
+      display: flex; justify-content: center; margin-bottom: 22px;
     }
-    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 12px; }
-    .brand { display: flex; align-items: center; gap: 10px; }
-    .brand-name { font-family: 'Cairo', sans-serif; font-weight: 900; font-size: 1.26rem; color: var(--ink); line-height: 1; }
-    .brand-sub { font-size: 0.7rem; color: var(--teal); font-weight: 600; margin-top: 2px; }
-    .nav-links { display: flex; align-items: center; gap: 26px; font-size: 0.88rem; font-weight: 600; color: var(--slate-soft); }
-    .nav-links a:hover { color: var(--teal); }
+    .brand {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 6px 14px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 14px -8px rgba(15, 23, 42, 0.08);
+    }
+    .brand-name { font-family: 'Cairo', sans-serif; font-weight: 900; font-size: 1.15rem; color: var(--ink); line-height: 1; }
+    .brand-sub { font-size: 0.68rem; color: var(--teal); font-weight: 700; margin-top: 2px; }
 
     /* ===== HERO + INSTANT VIDEO ===== */
     .hero {
-      padding: 40px 0 44px;
+      padding: 28px 0 44px;
       background:
         radial-gradient(640px 280px at 15% 4%, rgba(20, 184, 166, 0.08), transparent 70%),
         radial-gradient(560px 260px at 85% 0%, rgba(217, 119, 6, 0.06), transparent 70%),
@@ -335,8 +335,8 @@
 
     /* ===== MOBILE FIRST POLISH ===== */
     @media (max-width: 860px) {
-      .nav-links { display: none; }
-      .hero { padding: 26px 0 34px; }
+      .hero { padding: 18px 0 34px; }
+      .top-brand { margin-bottom: 16px; }
       .hero-head { margin-bottom: 18px; }
       .video-shell { padding: 8px; border-radius: 16px; }
       .video-topbar { font-size: 0.74rem; padding: 2px 4px 8px; }
@@ -359,33 +359,23 @@
 </head>
 <body>
 
-  <!-- ===== HEADER ===== -->
-  <header class="navbar">
-    <div class="container nav-inner">
-      <a href="#" class="brand">
-        <svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true">
-          <rect width="36" height="36" rx="9" fill="#0F766E" />
-          <path d="M18 9C13.03 9 9 12.69 9 17.24C9 19.65 10.13 21.82 11.94 23.33L11.1 27L14.97 25.13C15.92 25.36 16.94 25.49 18 25.49C22.97 25.49 27 21.8 27 17.24C27 12.69 22.97 9 18 9Z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round" />
-          <path d="M13 17.4H15.5L16.9 14.4L19.1 20.1L20.5 17.4H23" fill="none" stroke="#5EEAD4" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
-        </svg>
-        <div>
-          <div class="brand-name js-brand">CliniFlow</div>
-          <div class="brand-sub">أنظمة تشغيل ونمو العيادات</div>
-        </div>
-      </a>
-      <nav class="nav-links">
-        <a href="#demo">الديمو</a>
-        <a href="#features">بتستلم إيه</a>
-        <a href="#pricing">الباقة</a>
-        <a href="#faq">الأسئلة</a>
-      </nav>
-      <a href="#book" class="btn btn-amber btn-sm">احجز 15 دقيقة ←</a>
-    </div>
-  </header>
-
   <!-- ===== HERO + AUTOPLAY VIDEO ===== -->
   <section class="hero" id="demo">
     <div class="container">
+      <div class="top-brand">
+        <a href="#demo" class="brand">
+          <svg width="32" height="32" viewBox="0 0 36 36" aria-hidden="true">
+            <rect width="36" height="36" rx="9" fill="#0F766E" />
+            <path d="M18 9C13.03 9 9 12.69 9 17.24C9 19.65 10.13 21.82 11.94 23.33L11.1 27L14.97 25.13C15.92 25.36 16.94 25.49 18 25.49C22.97 25.49 27 21.8 27 17.24C27 12.69 22.97 9 18 9Z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round" />
+            <path d="M13 17.4H15.5L16.9 14.4L19.1 20.1L20.5 17.4H23" fill="none" stroke="#5EEAD4" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <div>
+            <div class="brand-name js-brand">CliniFlow</div>
+            <div class="brand-sub">أنظمة تشغيل ونمو العيادات</div>
+          </div>
+        </a>
+      </div>
+
       <div class="hero-head">
         <h1>وقّف تسريب حجوزات إعلاناتك على واتساب — <span>وحوّلها لمواعيد مؤكدة 24/7</span></h1>
         <p class="lead">
