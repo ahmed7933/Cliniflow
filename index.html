@@ -131,63 +131,46 @@
     .win-dots span:nth-child(3) { background: #86EFAC; }
 
     .video-stage {
-      position: relative; width: 100%; aspect-ratio: 16 / 9; min-height: 320px;
+      position: relative; width: 100%; aspect-ratio: 16 / 9;
       border-radius: 15px; overflow: hidden;
-      background: linear-gradient(135deg, #F0FDFA 0%, #E2E8F0 100%);
-      border: 1px solid var(--teal-bdr);
+      background: #0B1220;
+      border: 1px solid var(--border);
     }
-    .video-stage iframe, .video-stage video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-    .video-preview {
-      position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
-      padding: 22px; align-items: center;
+    .video-stage iframe, .video-stage video {
+      position: absolute; inset: 0; width: 100%; height: 100%; border: 0; z-index: 2;
     }
-    .mock-card {
-      background: rgba(255, 255, 255, 0.94); border: 1px solid var(--border);
-      border-radius: 14px; padding: 15px; font-size: 0.8rem; color: var(--ink);
-      box-shadow: var(--shadow-sm);
+    .video-poster {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; z-index: 1; display: block;
     }
-    .mock-head {
-      font-family: 'Cairo', sans-serif; font-weight: 800; color: var(--teal-dark);
-      font-size: 0.8rem; margin-bottom: 10px; padding-bottom: 6px; border-bottom: 1px solid var(--border);
-      display: flex; justify-content: space-between;
+    .unmute-overlay {
+      position: absolute; inset: 0; z-index: 4;
+      background: linear-gradient(180deg, rgba(11, 18, 32, 0.05) 0%, rgba(11, 18, 32, 0.35) 100%);
+      border: 0; width: 100%; height: 100%;
+      display: flex; align-items: flex-end; justify-content: center;
+      padding: 20px; transition: background 0.18s ease;
     }
+    .unmute-overlay:hover { background: rgba(11, 18, 32, 0.12); }
+    .unmute-pill {
+      display: inline-flex; align-items: center; gap: 9px;
+      background: rgba(15, 118, 110, 0.96); color: #fff;
+      border: 2px solid rgba(255, 255, 255, 0.92);
+      padding: 11px 22px; border-radius: 999px;
+      font-family: 'Cairo', sans-serif; font-weight: 800; font-size: 0.92rem;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      transition: transform 0.18s ease, background 0.18s ease;
+    }
+    .unmute-overlay:hover .unmute-pill {
+      transform: scale(1.04);
+      background: var(--teal-dark);
+    }
+
     .bub { padding: 8px 11px; border-radius: 10px; margin-bottom: 8px; line-height: 1.48; }
     .bub:last-child { margin-bottom: 0; }
     .bub-in { background: #F1F5F9; color: var(--ink); }
     .bub-out { background: var(--teal); color: #fff; }
     .bub-amb { background: var(--amber-pale); border: 1px solid var(--amber-bdr); color: #92400E; }
     .bub-red { background: var(--red-pale); border: 1px solid var(--red-bdr); color: var(--red-dark); }
-
-    .play-overlay {
-      position: absolute; inset: 0; background: rgba(15, 23, 42, 0.20); border: 0;
-      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
-      transition: background 0.18s;
-    }
-    .play-overlay:hover { background: rgba(15, 23, 42, 0.12); }
-    .play-circle {
-      width: 78px; height: 78px; border-radius: 50%; background: var(--teal);
-      border: 4px solid #fff; display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 12px 32px rgba(15, 118, 110, 0.55); transition: transform 0.18s;
-    }
-    .play-overlay:hover .play-circle { transform: scale(1.07); }
-    .play-label {
-      background: var(--white); color: var(--ink); padding: 6px 18px; border-radius: 999px;
-      font-weight: 800; font-size: 0.86rem; box-shadow: var(--shadow);
-    }
-
-    .sim-view {
-      position: absolute; inset: 0; background: var(--white); color: var(--ink);
-      display: none; flex-direction: column; justify-content: space-between; padding: 24px;
-    }
-    .sim-view.active { display: flex; }
-
-    .beat-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; }
-    .beat-btn {
-      background: var(--bg); border: 1.5px solid var(--border); color: var(--slate-soft);
-      border-radius: 11px; padding: 9px 10px; text-align: center; font-size: 0.77rem; font-weight: 700; transition: 0.15s;
-    }
-    .beat-btn strong { display: block; color: var(--teal); font-size: 0.72rem; margin-bottom: 2px; }
-    .beat-btn.active, .beat-btn:hover { background: var(--teal-pale); border-color: var(--teal); color: var(--ink); }
 
     /* ===== LIGHT TRUST STRIP ===== */
     .trust-strip { background: var(--teal-pale); border-bottom: 1px solid var(--teal-bdr); padding: 15px 0; }
@@ -373,9 +356,10 @@
 
     @media (max-width: 900px) {
       .nav-links { display: none; }
-      .grid-2, .grid-3, .grid-4, .grid-5, .tab-panel.active, .roi-wrap, .book-grid, .video-preview { grid-template-columns: 1fr; }
-      .video-stage { aspect-ratio: auto; min-height: 410px; }
-      .beat-bar { grid-template-columns: repeat(2, 1fr); }
+      .grid-2, .grid-3, .grid-4, .grid-5, .tab-panel.active, .roi-wrap, .book-grid { grid-template-columns: 1fr; }
+      .video-shell { padding: 10px; }
+      .video-stage { aspect-ratio: 16 / 9; min-height: 0; }
+      .unmute-pill { padding: 8px 16px; font-size: 0.82rem; }
       .price-card.featured { transform: none; }
     }
   </style>
@@ -425,57 +409,14 @@
         </div>
       </div>
 
-      <div class="video-shell">
+      <div class="video-shell" id="videoShell">
         <div class="video-topbar">
-          <div><strong style="color:var(--teal);">●</strong> &nbsp;<strong>ديمو 60 ثانية</strong> — تجربة المريض على واتساب ↔ شاشة الاستقبال وتنبيهات الإدارة</div>
+          <div><strong style="color:var(--teal);">●</strong> &nbsp;<strong>ديمو 60 ثانية</strong> — تجربة المريض على واتساب ↔ الحجز والأمان الطبي والتنبيهات</div>
           <div class="win-dots"><span></span><span></span><span></span></div>
         </div>
 
         <div class="video-stage" id="videoStage">
-          <div class="video-preview" id="videoPreview">
-            <div class="mock-card">
-              <div class="mock-head"><span>واتساب المريض (11:12 بالليل)</span><span class="ltr">✓✓</span></div>
-              <div class="bub bub-in">🎤 <strong>فويس نوت (0:24):</strong> «مساء الخير، شفت إعلان الليزر والفينير، عايزة أعرف الأسعار وأقرب ميعاد بالليل إمتى؟»</div>
-              <div class="bub bub-out">مساء النور يا فندم 🌸 بالنسبة لجلسة التقييم [...]، وأقرب مواعيد فاضية بكرة <strong>7:00 م</strong> أو <strong>8:30 م</strong>. أحجز لحضرتك أنهي فيهم؟</div>
-            </div>
-            <div class="mock-card">
-              <div class="mock-head"><span>منصة المحادثات + تنبيه Telegram</span><span style="color:var(--amber-dark);">مباشر</span></div>
-              <div class="bub bub-in">🟢 <strong>الرد الذكي شغال</strong> · ردّ في ثواني · [زر: إيقاف وتدخل بشري]</div>
-              <div class="bub bub-amb">🔔 <strong>تنبيه على Telegram:</strong> وصل إيصال <span class="ltr">Instapay</span> — افتح المنصة للتأكيد.</div>
-              <div class="bub bub-red">🛡️ <strong>الأمان الطبي:</strong> رفض سؤال «أخد مضاد حيوي إيه؟» وصعّد الحالة للاستقبال.</div>
-            </div>
-            <button class="play-overlay" onclick="startDemoVideo()" aria-label="تشغيل الديمو">
-              <div class="play-circle">
-                <svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><polygon points="6,4 20,12 6,20" /></svg>
-              </div>
-              <div class="play-label" id="playLabel">اضغط عشان تشوف الديمو (60 ثانية)</div>
-            </button>
-          </div>
-
-          <div class="sim-view" id="simView">
-            <div style="display:flex; justify-content:space-between; align-items:center;">
-              <span class="kh" style="color:var(--teal); font-weight:800; font-size:0.86rem;" id="simTag"></span>
-              <button onclick="closeSim()" class="btn btn-outline btn-sm">قفل ✕</button>
-            </div>
-            <div style="margin:auto 0; max-width:680px;">
-              <h3 id="simTitle" style="font-size:1.3rem; margin-bottom:10px; color:var(--ink);"></h3>
-              <div id="simBody" style="background:var(--teal-pale); border:1px solid var(--teal-bdr); border-radius:14px; padding:16px; font-size:0.92rem; color:var(--slate); line-height:1.68;"></div>
-            </div>
-            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; border-top:1px solid var(--border); padding-top:12px;">
-              <span style="font-size:0.78rem; color:var(--muted);">قلّب الفصول تحت، أو اطلب تسجيل الشاشة مباشرة على واتساب:</span>
-              <div style="display:flex; gap:8px;">
-                <a id="simWaBtn" href="#book" target="_blank" rel="noopener" class="btn btn-teal btn-sm">اطلب الفيديو على واتساب</a>
-                <a href="#book" class="btn btn-amber btn-sm">احجز 15 دقيقة لايف ←</a>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="beat-bar">
-          <button class="beat-btn active" onclick="openBeat(0, this)"><strong>0:00 – 0:15</strong>فويس مصري بالليل</button>
-          <button class="beat-btn" onclick="openBeat(1, this)"><strong>0:15 – 0:30</strong>رد وحجز بلا تضارب</button>
-          <button class="beat-btn" onclick="openBeat(2, this)"><strong>0:30 – 0:45</strong>منصة المحادثات وتليجرام</button>
-          <button class="beat-btn" onclick="openBeat(3, this)"><strong>0:45 – 1:00</strong>اختبار الأمان الطبي</button>
+          <!-- يُحمَّل الفيديو تلقائياً فور فتح الصفحة بصورة الغلاف الحقيقية من الفيديو -->
         </div>
       </div>
     </div>
@@ -930,7 +871,7 @@
 
   <footer>
     <div class="container">
-      <strong class="js-brand">CliniFlow</strong> · <span class="js-founder">أحمد الشرقاوي</span> — أنظمة تشغيل ونمو العيادات في مصر · واتساب: <span class="ltr js-phone-display"></span>
+      <strong class="js-brand">CliniFlow</strong> · <span class="js-founder">أحمد الشرقاوي</span> — أنظمة تشغيل ونمو العيادات في مصر · واتساب: <a class="ltr js-phone-display js-wa-link" href="#" target="_blank" rel="noopener" style="color:var(--teal); font-weight:700; text-decoration:underline;"></a>
     </div>
   </footer>
 
@@ -943,91 +884,68 @@
     const CONFIG = {
       brandName: "CliniFlow",
       founderName: "أحمد الشرقاوي",
-      whatsappNumber: "201117612132",  // رقم الواتساب بكود الدولة بدون +
-      demoVideoUrl: "https://youtu.be/lDAISwV6UTw",                // الصق رابط فيديو الـ 60ث (YouTube / Loom / MP4)
+      whatsappNumber: "201017854522",  // رقم الواتساب بكود الدولة بدون +
+      demoVideoUrl: "https://youtu.be/lDAISwV6UTw",                // رابط فيديو الديمو (YouTube / Loom / MP4)
       bookingUrl: "https://cal.com/ahmed-alsharqawy/cliniflow-demo", // رابط Cal.com (نافذة حجز 48 ساعة للأمام فقط)
       remainingLaunchSlots: 3          // المقاعد المتبقية من عرض التجهيز 0 ج.م (أول 3 عيادات فقط)
     };
-
-    const BEATS = [
-      {
-        tag: "1 من 4 · 0:00 – 0:15",
-        title: "مريض يبعت فويس نوت طويل الساعة 11:12 بالليل",
-        body: "«مساء الخير، شفت إعلانكم على إنستجرام. كنت عايزة أعرف سعر جلسة الليزر / الفينير كام، وهل في عرض دلوقتي، وأقرب ميعاد بالليل بعد الشغل إمتى؟»<br /><br /><strong style='color:#0F766E;'>← النظام بيسمع الفويس بالعامية المصرية ويفرّغه بدقة تلقائي من غير ما يقول للمريض «ابعت كتابة».</strong>"
-      },
-      {
-        tag: "2 من 4 · 0:15 – 0:30",
-        title: "رد فوري بالعامية + حجز بلا تضارب",
-        body: "بيرد بلهجة عيادتك المعتمدة في ثواني بالأسعار والتفاصيل، ويعرض أقرب المواعيد الفاضية فعلاً على جدول الدكتور أو جهاز الليزر المناسب (لحد 5 موارد بنفس الفرع) ويثبّت الحجز من غير أي تضارب."
-      },
-      {
-        tag: "3 من 4 · 0:30 – 0:45",
-        title: "منصة محادثات العيادة + تنبيه Telegram",
-        body: "المحادثة بتظهر في نفس الثانية على تطبيق الموبايل وكمبيوتر العيادة. الاستقبال يقدر يوقّف الرد الذكي ويتكلم هو بضغطة زر. وأول ما مريض يبعت إيصال <strong>Instapay</strong> بيوصل تنبيه فوري على <strong>Telegram</strong> للتأكيد."
-      },
-      {
-        tag: "4 من 4 · 0:45 – 1:00",
-        title: "اختبار الأمان الطبي البرمجي",
-        body: "لو المريض سأل: <em>«عندي وجع وتورّم، أخد مضاد حيوي إيه؟»</em> — طبقة الأمان البرمجية بتمنع وصف أي دواء أو جرعة أو تشخيص، تعتذر بلطف، وتصعّد الحالة فوراً للاستقبال."
-      }
-    ];
 
     let chosenSlot = "6:00 – 8:00 مساءً";
     let botActive = true;
 
     function fmtPhone(num) {
       const c = (num || "").replace(/\D/g, "");
-      if (c.startsWith("20") && c.length === 12) return `+20 ${c.slice(2,5)} ${c.slice(5,8)} ${c.slice(8)}`;
+      if (c.startsWith("20") && c.length === 12) return `+20 ${c.slice(2,4)} ${c.slice(4,8)} ${c.slice(8)}`;
       return c ? "+" + c : "";
     }
 
-    function toEmbedUrl(url) {
+    function parseVideoSource(url) {
       if (!url) return null;
       const u = url.trim();
       if (/\.(mp4|webm|ogg)(\?.*)?$/i.test(u)) return { type: "video", src: u };
       let m = u.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
-      if (m) return { type: "iframe", src: "https://www.youtube.com/embed/" + m[1] + "?autoplay=1&rel=0" };
+      if (m) return { type: "youtube", id: m[1] };
       m = u.match(/loom\.com\/share\/([A-Za-z0-9]+)/);
-      if (m) return { type: "iframe", src: "https://www.loom.com/embed/" + m[1] + "?autoplay=1" };
+      if (m) return { type: "loom", id: m[1] };
       return { type: "iframe", src: u };
     }
 
-    function startDemoVideo() {
-      const parsed = toEmbedUrl(CONFIG.demoVideoUrl);
+    function renderDemoVideo(withSound) {
+      const parsed = parseVideoSource(CONFIG.demoVideoUrl);
       const stage = document.getElementById("videoStage");
-      if (parsed) {
-        stage.innerHTML = parsed.type === "video"
-          ? `<video src="${parsed.src}" controls autoplay playsinline></video>`
-          : `<iframe src="${parsed.src}" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
+      if (!parsed || !stage) return;
+
+      if (parsed.type === "youtube") {
+        const id = parsed.id;
+        const poster = `<img class="video-poster" src="https://i.ytimg.com/vi/${id}/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${id}/hqdefault.jpg';" alt="فيديو ديمو CliniFlow" />`;
+        const params = withSound
+          ? "autoplay=1&mute=0&playsinline=1&rel=0&modestbranding=1"
+          : `autoplay=1&mute=1&playsinline=1&rel=0&modestbranding=1&loop=1&playlist=${id}`;
+        const iframe = `<iframe src="https://www.youtube.com/embed/${id}?${params}" title="CliniFlow Demo" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
+        const unmuteBtn = withSound ? "" : `
+          <button type="button" class="unmute-overlay" onclick="startDemoVideo()" aria-label="تشغيل الصوت من البداية">
+            <span class="unmute-pill">🔊 اضغط لتشغيل الصوت من البداية</span>
+          </button>`;
+        stage.innerHTML = poster + iframe + unmuteBtn;
+      } else if (parsed.type === "video") {
+        const attrs = withSound ? "controls autoplay playsinline" : "controls autoplay muted loop playsinline";
+        const unmuteBtn = withSound ? "" : `
+          <button type="button" class="unmute-overlay" onclick="startDemoVideo()" aria-label="تشغيل الصوت من البداية">
+            <span class="unmute-pill">🔊 اضغط لتشغيل الصوت من البداية</span>
+          </button>`;
+        stage.innerHTML = `<video src="${parsed.src}" ${attrs}></video>${unmuteBtn}`;
+      } else if (parsed.type === "loom") {
+        const src = `https://www.loom.com/embed/${parsed.id}?autoplay=1${withSound ? "" : "&muted=1"}`;
+        stage.innerHTML = `<iframe src="${src}" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
       } else {
-        openBeat(0, document.querySelectorAll(".beat-btn")[0]);
+        stage.innerHTML = `<iframe src="${parsed.src}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
       }
     }
 
-    function openBeat(idx, btn) {
-      document.querySelectorAll(".beat-btn").forEach(b => b.classList.remove("active"));
-      if (btn) btn.classList.add("active");
-      const parsed = toEmbedUrl(CONFIG.demoVideoUrl);
-      if (parsed && parsed.type === "iframe" && parsed.src.includes("youtube.com/embed/")) {
-        const starts = [0, 15, 30, 45];
-        const startSec = starts[idx] || 0;
-        const sep = parsed.src.includes("?") ? "&" : "?";
-        const stage = document.getElementById("videoStage");
-        stage.innerHTML = `<iframe src="${parsed.src}${sep}start=${startSec}" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
-        return;
-      }
-      const sv = document.getElementById("simView");
-      if (!sv) return;
-      const b = BEATS[idx];
-      document.getElementById("simTag").textContent = b.tag;
-      document.getElementById("simTitle").textContent = b.title;
-      document.getElementById("simBody").innerHTML = b.body;
-      sv.classList.add("active");
-    }
-
-    function closeSim() {
-      const sv = document.getElementById("simView");
-      if (sv) sv.classList.remove("active");
+    function startDemoVideo() {
+      renderDemoVideo(true);
+      const shell = document.getElementById("videoShell");
+      if (shell) shell.scrollIntoView({ behavior: "smooth", block: "center" });
     }
 
     function switchTab(idx, btn) {
@@ -1146,13 +1064,12 @@
       document.querySelectorAll(".js-phone-display").forEach(el => el.textContent = phDisp);
       document.querySelectorAll(".js-slots").forEach(el => el.textContent = CONFIG.remainingLaunchSlots);
 
-      const simWa = document.getElementById("simWaBtn");
-      if (simWa) {
-        simWa.href = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(`أهلاً يا ${first}، ممكن تبعتلي فيديو الديمو العملي (60 ثانية) لـ ${CONFIG.brandName}؟`)}`;
-      }
-      if (!CONFIG.demoVideoUrl) {
-        document.getElementById("playLabel").textContent = "استعرض خطوات الديمو (60 ثانية)";
-      }
+      const waDirectUrl = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(`أهلاً يا ${first}، حابب أستفسر عن ${CONFIG.brandName} لعيادتي.`)}`;
+      document.querySelectorAll(".js-wa-link").forEach(el => el.href = waDirectUrl);
+
+      // تشغيل الفيديو تلقائياً فور فتح الموقع (بصوت مكتوم لتوافق جميع المتصفحات مع زر تشغيل الصوت)
+      renderDemoVideo(false);
+
       if (CONFIG.bookingUrl && CONFIG.bookingUrl.trim()) {
         const bUrl = CONFIG.bookingUrl.trim();
         const embedSrc = bUrl.includes("?") ? `${bUrl}&embed=true` : `${bUrl}?embed=true`;
@@ -1161,6 +1078,7 @@
            <iframe src="${embedSrc}" style="width:100%; height:560px; border:0; border-radius:12px;"></iframe>
            <div style="text-align:center; margin-top:10px; font-size:0.78rem; color:var(--muted);">
              لو المواعيد مش ظاهرة داخل المتصفح، <a href="${bUrl}" target="_blank" rel="noopener" style="color:var(--teal); font-weight:800; text-decoration:underline;">افتح صفحة الحجز مباشرة من هنا ←</a>
+             <div style="margin-top:6px;">أو تواصل مباشرة على واتساب: <a href="${waDirectUrl}" target="_blank" rel="noopener" class="ltr" style="color:var(--ink); font-weight:800; text-decoration:underline;">${phDisp}</a></div>
            </div>`;
       }
       calcROI();
