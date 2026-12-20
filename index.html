@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CliniFlow — وقّف تسريب حجوزات عيادتك على واتساب 24/7</title>
-  <meta name="description" content="منظومة مُدارة بالكامل لعيادات الأسنان والجلدية والليزر في مصر على Meta WhatsApp Cloud API الرسمية — رد على الفويسات بالعامية في ثواني، متابعة 24 ساعة، وتقليل الـ No-Show." />
+  <meta name="description" content="نظام استقبال وحجز ذكي لعيادات الأسنان والجلدية والليزر في مصر على Meta WhatsApp Cloud API الرسمية — رد فوري على الفويسات بالعامية، حجز بلا تضارب، وأمان طبي كامل." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -14,15 +14,13 @@
       --white: #FFFFFF;
       --ink: #0F172A;
       --slate: #1E293B;
-      --slate-soft: #334155;
+      --slate-soft: #475569;
       --muted: #64748B;
       --border: #E2E8F0;
       --border-strong: #CBD5E1;
 
       --teal: #0F766E;
       --teal-dark: #115E59;
-      --teal-bright: #14B8A6;
-      --teal-glow: #5EEAD4;
       --teal-pale: #F0FDFA;
       --teal-soft: #CCFBF1;
       --teal-bdr: #99F6E4;
@@ -30,24 +28,16 @@
       --amber: #D97706;
       --amber-dark: #B45309;
       --amber-pale: #FFFBEB;
-      --amber-soft: #FEF3C7;
       --amber-bdr: #FDE68A;
 
-      --red: #DC2626;
-      --red-dark: #991B1B;
-      --red-pale: #FEF2F2;
-      --red-bdr: #FECACA;
+      --wa: #25D366;
+      --wa-dark: #1DA851;
+      --wa-deep: #15803D;
 
-      --green: #16A34A;
-      --green-dark: #166534;
-      --green-pale: #F0FDF4;
-      --green-soft: #DCFCE7;
-      --green-bdr: #BBF7D0;
-
-      --radius: 18px;
-      --shadow-sm: 0 4px 16px -8px rgba(15, 23, 42, 0.08);
-      --shadow: 0 12px 32px -14px rgba(15, 23, 42, 0.11);
-      --shadow-lg: 0 26px 60px -24px rgba(15, 23, 42, 0.18);
+      --radius: 20px;
+      --shadow-sm: 0 4px 16px -8px rgba(15, 23, 42, 0.07);
+      --shadow: 0 14px 36px -16px rgba(15, 23, 42, 0.11);
+      --shadow-lg: 0 24px 54px -22px rgba(15, 23, 42, 0.16);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -56,85 +46,103 @@
       font-family: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, sans-serif;
       background: var(--bg);
       color: var(--ink);
-      line-height: 1.7;
+      line-height: 1.68;
       -webkit-font-smoothing: antialiased;
     }
     h1, h2, h3, h4, .kh { font-family: 'Cairo', 'IBM Plex Sans Arabic', sans-serif; line-height: 1.28; }
     a { text-decoration: none; color: inherit; }
     button { font-family: 'Cairo', 'IBM Plex Sans Arabic', sans-serif; cursor: pointer; }
     .ltr { direction: ltr; unicode-bidi: embed; display: inline-block; }
-    .container { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+    .container { width: 100%; max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+
+    /* ===== BUTTONS ===== */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      font-family: 'Cairo', sans-serif; font-weight: 800; border-radius: 13px;
+      padding: 13px 24px; font-size: 0.94rem; border: 1.5px solid transparent;
+      transition: transform 0.16s ease, background 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+    .btn:active { transform: translateY(0); }
+    .btn-teal {
+      background: var(--teal); color: #fff;
+      box-shadow: 0 10px 24px -10px rgba(15, 118, 110, 0.65);
+    }
+    .btn-teal:hover { background: var(--teal-dark); transform: translateY(-1px); }
+    .btn-amber {
+      background: linear-gradient(135deg, var(--amber), var(--amber-dark)); color: #fff;
+      box-shadow: 0 10px 24px -10px rgba(217, 119, 6, 0.55);
+    }
+    .btn-amber:hover { filter: brightness(1.05); transform: translateY(-1px); }
+    .btn-wa {
+      background: #16A34A; color: #fff;
+      box-shadow: 0 10px 24px -10px rgba(22, 163, 74, 0.6);
+    }
+    .btn-wa:hover { background: var(--wa-deep); transform: translateY(-1px); }
+    .btn-wa-outline {
+      background: #F0FDF4; color: #166534; border-color: #86EFAC;
+    }
+    .btn-wa-outline:hover { background: #DCFCE7; border-color: #22C55E; transform: translateY(-1px); }
+    .btn-sm { padding: 8px 16px; font-size: 0.84rem; border-radius: 10px; }
 
     /* ===== NAVBAR ===== */
     .navbar {
       position: sticky; top: 0; z-index: 50;
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
-    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 16px; }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 12px; }
     .brand { display: flex; align-items: center; gap: 10px; }
-    .brand-name { font-family: 'Cairo', sans-serif; font-weight: 900; font-size: 1.32rem; color: var(--ink); line-height: 1; }
-    .brand-sub { font-size: 0.72rem; color: var(--teal); font-weight: 600; margin-top: 2px; }
-    .nav-links { display: flex; align-items: center; gap: 24px; font-size: 0.9rem; font-weight: 600; color: var(--slate-soft); }
+    .brand-name { font-family: 'Cairo', sans-serif; font-weight: 900; font-size: 1.26rem; color: var(--ink); line-height: 1; }
+    .brand-sub { font-size: 0.7rem; color: var(--teal); font-weight: 600; margin-top: 2px; }
+    .nav-links { display: flex; align-items: center; gap: 26px; font-size: 0.88rem; font-weight: 600; color: var(--slate-soft); }
     .nav-links a:hover { color: var(--teal); }
 
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      font-weight: 800; border-radius: 12px; padding: 12px 22px; font-size: 0.93rem;
-      border: 1.5px solid transparent; transition: all 0.17s ease;
-    }
-    .btn-teal { background: var(--teal); color: #fff; box-shadow: 0 10px 24px -10px rgba(15, 118, 110, 0.7); }
-    .btn-teal:hover { background: var(--teal-dark); transform: translateY(-1px); }
-    .btn-amber { background: linear-gradient(135deg, var(--amber), var(--amber-dark)); color: #fff; box-shadow: 0 10px 24px -10px rgba(217, 119, 6, 0.65); }
-    .btn-amber:hover { filter: brightness(1.06); transform: translateY(-1px); }
-    .btn-outline { background: var(--white); color: var(--ink); border-color: var(--border-strong); }
-    .btn-outline:hover { border-color: var(--teal); color: var(--teal); }
-    .btn-sm { padding: 8px 16px; font-size: 0.84rem; border-radius: 10px; }
-
-    /* ===== HERO (BRIGHT & AIRY LIGHT THEME) ===== */
+    /* ===== HERO + INSTANT VIDEO ===== */
     .hero {
-      padding: 58px 0 48px;
+      padding: 40px 0 44px;
       background:
-        radial-gradient(680px 320px at 14% 8%, rgba(20, 184, 166, 0.10), transparent 70%),
-        radial-gradient(620px 320px at 86% 4%, rgba(217, 119, 6, 0.08), transparent 70%),
+        radial-gradient(640px 280px at 15% 4%, rgba(20, 184, 166, 0.08), transparent 70%),
+        radial-gradient(560px 260px at 85% 0%, rgba(217, 119, 6, 0.06), transparent 70%),
         var(--white);
       border-bottom: 1px solid var(--border);
     }
-    .hero-center { text-align: center; max-width: 800px; margin: 0 auto; }
-    .eyebrow {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: var(--amber-pale); border: 1px solid var(--amber-bdr); color: #92400E;
-      padding: 6px 16px; border-radius: 999px; font-family: 'Cairo', sans-serif;
-      font-size: 0.82rem; font-weight: 800; margin-bottom: 18px;
+    .hero-head { text-align: center; max-width: 760px; margin: 0 auto 26px; }
+    .hero h1 {
+      font-size: clamp(1.72rem, 4.1vw, 2.75rem);
+      font-weight: 900; color: var(--ink); margin-bottom: 12px;
+      letter-spacing: -0.01em;
     }
-    .eyebrow .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--amber); }
-    .hero h1 { font-size: clamp(1.95rem, 4.3vw, 3rem); font-weight: 900; color: var(--ink); margin-bottom: 14px; }
     .hero h1 span { color: var(--teal); }
-    .hero p.lead { font-size: clamp(0.98rem, 1.7vw, 1.12rem); color: var(--slate-soft); max-width: 680px; margin: 0 auto 26px; }
-    .hero-ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 36px; }
+    .hero p.lead {
+      font-size: clamp(0.95rem, 1.65vw, 1.08rem);
+      color: var(--slate-soft); max-width: 640px; margin: 0 auto;
+    }
 
-    /* Light-Framed Video Demo Card */
+    /* Premium Video Card */
     .video-shell {
-      max-width: 900px; margin: 0 auto;
+      max-width: 860px; margin: 0 auto 22px;
       background: var(--white); border: 1.5px solid var(--border);
-      border-radius: 22px; padding: 14px; box-shadow: var(--shadow-lg);
+      border-radius: 22px; padding: 12px; box-shadow: var(--shadow-lg);
     }
     .video-topbar {
       display: flex; align-items: center; justify-content: space-between;
-      padding: 4px 10px 12px; font-size: 0.82rem; color: var(--slate-soft);
+      padding: 2px 8px 10px; font-size: 0.8rem; color: var(--slate-soft);
+    }
+    .live-dot {
+      display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+      background: var(--teal); margin-left: 6px; vertical-align: middle;
     }
     .win-dots { display: flex; gap: 6px; }
-    .win-dots span { width: 10px; height: 10px; border-radius: 50%; }
+    .win-dots span { width: 9px; height: 9px; border-radius: 50%; }
     .win-dots span:nth-child(1) { background: #FCA5A5; }
     .win-dots span:nth-child(2) { background: #FCD34D; }
     .win-dots span:nth-child(3) { background: #86EFAC; }
 
     .video-stage {
       position: relative; width: 100%; aspect-ratio: 16 / 9;
-      border-radius: 15px; overflow: hidden;
-      background: #0B1220;
-      border: 1px solid var(--border);
+      border-radius: 14px; overflow: hidden;
+      background: #0B1220; border: 1px solid #1E293B;
     }
     .video-stage iframe, .video-stage video {
       position: absolute; inset: 0; width: 100%; height: 100%; border: 0; z-index: 2;
@@ -145,222 +153,207 @@
     }
     .unmute-overlay {
       position: absolute; inset: 0; z-index: 4;
-      background: linear-gradient(180deg, rgba(11, 18, 32, 0.05) 0%, rgba(11, 18, 32, 0.35) 100%);
+      background: radial-gradient(circle at center, rgba(11, 18, 32, 0.14) 0%, rgba(11, 18, 32, 0.42) 100%);
       border: 0; width: 100%; height: 100%;
-      display: flex; align-items: flex-end; justify-content: center;
-      padding: 20px; transition: background 0.18s ease;
+      display: flex; align-items: center; justify-content: center;
+      padding: 16px; transition: background 0.18s ease;
     }
-    .unmute-overlay:hover { background: rgba(11, 18, 32, 0.12); }
+    .unmute-overlay:hover { background: rgba(11, 18, 32, 0.22); }
     .unmute-pill {
-      display: inline-flex; align-items: center; gap: 9px;
+      display: inline-flex; align-items: center; gap: 10px;
       background: rgba(15, 118, 110, 0.96); color: #fff;
-      border: 2px solid rgba(255, 255, 255, 0.92);
-      padding: 11px 22px; border-radius: 999px;
-      font-family: 'Cairo', sans-serif; font-weight: 800; font-size: 0.92rem;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      border: 2px solid rgba(255, 255, 255, 0.95);
+      padding: 13px 26px; border-radius: 999px;
+      font-family: 'Cairo', sans-serif; font-weight: 800; font-size: 0.96rem;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.48);
+      animation: pulseRing 2.2s infinite;
       transition: transform 0.18s ease, background 0.18s ease;
     }
-    .unmute-overlay:hover .unmute-pill {
-      transform: scale(1.04);
-      background: var(--teal-dark);
+    .unmute-overlay:hover .unmute-pill { transform: scale(1.04); background: var(--teal-dark); }
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(20, 184, 166, 0.65), 0 14px 36px rgba(0, 0, 0, 0.45); }
+      70% { box-shadow: 0 0 0 14px rgba(20, 184, 166, 0), 0 14px 36px rgba(0, 0, 0, 0.45); }
+      100% { box-shadow: 0 0 0 0 rgba(20, 184, 166, 0), 0 14px 36px rgba(0, 0, 0, 0.45); }
     }
 
-    .bub { padding: 8px 11px; border-radius: 10px; margin-bottom: 8px; line-height: 1.48; }
-    .bub:last-child { margin-bottom: 0; }
-    .bub-in { background: #F1F5F9; color: var(--ink); }
-    .bub-out { background: var(--teal); color: #fff; }
-    .bub-amb { background: var(--amber-pale); border: 1px solid var(--amber-bdr); color: #92400E; }
-    .bub-red { background: var(--red-pale); border: 1px solid var(--red-bdr); color: var(--red-dark); }
+    .hero-ctas {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 12px;
+      margin-bottom: 24px;
+    }
 
-    /* ===== LIGHT TRUST STRIP ===== */
-    .trust-strip { background: var(--teal-pale); border-bottom: 1px solid var(--teal-bdr); padding: 15px 0; }
-    .trust-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 26px; font-size: 0.84rem; font-weight: 700; color: var(--teal-dark); }
-    .trust-item { display: inline-flex; align-items: center; gap: 6px; }
+    /* Clean 4-Item Trust Bar */
+    .trust-bar {
+      max-width: 860px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;
+    }
+    .trust-chip {
+      background: var(--teal-pale); border: 1px solid var(--teal-bdr);
+      color: var(--teal-dark); border-radius: 12px; padding: 9px 10px;
+      font-size: 0.8rem; font-weight: 700; text-align: center;
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+    }
 
     /* ===== SECTIONS ===== */
-    section { padding: 68px 0; }
+    section { padding: 60px 0; }
     section.white { background: var(--white); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-    .sec-head { text-align: center; max-width: 680px; margin: 0 auto 38px; }
+    .sec-head { text-align: center; max-width: 620px; margin: 0 auto 34px; }
     .sec-pill {
       display: inline-block; background: var(--teal-pale); border: 1px solid var(--teal-bdr);
-      color: var(--teal-dark); font-family: 'Cairo', sans-serif; font-weight: 800; font-size: 0.78rem;
+      color: var(--teal-dark); font-family: 'Cairo', sans-serif; font-weight: 800; font-size: 0.77rem;
       padding: 3px 14px; border-radius: 999px; margin-bottom: 10px;
     }
-    .sec-pill.red { background: var(--red-pale); border-color: var(--red-bdr); color: var(--red-dark); }
-    .sec-head h2 { font-size: clamp(1.48rem, 2.8vw, 2.1rem); font-weight: 900; margin-bottom: 8px; }
-    .sec-head p { color: var(--muted); font-size: 0.96rem; }
+    .sec-head h2 { font-size: clamp(1.42rem, 2.7vw, 2rem); font-weight: 900; margin-bottom: 6px; }
+    .sec-head p { color: var(--muted); font-size: 0.94rem; }
 
-    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
-    .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
-
-    .card {
+    /* ===== 4 DELIVERABLES GRID ===== */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .feat-card {
       background: var(--white); border: 1px solid var(--border); border-radius: var(--radius);
       padding: 24px; box-shadow: var(--shadow-sm);
+      display: flex; gap: 16px; align-items: flex-start;
     }
-    .card h3 { font-size: 1.06rem; font-weight: 800; margin-bottom: 7px; }
-    .card p { font-size: 0.89rem; color: var(--slate-soft); }
-    .ic {
-      width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center;
-      font-size: 1.25rem; margin-bottom: 12px; background: var(--teal-pale); border: 1px solid var(--teal-bdr);
+    .feat-ic {
+      width: 46px; height: 46px; flex-shrink: 0; border-radius: 13px;
+      background: var(--teal-pale); border: 1px solid var(--teal-bdr);
+      display: flex; align-items: center; justify-content: center; font-size: 1.28rem;
     }
-    .ic.red { background: var(--red-pale); border-color: var(--red-bdr); }
-    .ic.amb { background: var(--amber-pale); border-color: var(--amber-bdr); }
+    .feat-card h3 { font-size: 1.04rem; font-weight: 800; margin-bottom: 5px; color: var(--ink); }
+    .feat-card p { font-size: 0.88rem; color: var(--slate-soft); line-height: 1.62; }
 
-    .stage-card {
-      background: var(--bg); border: 1px solid var(--border); border-top: 4px solid var(--teal);
-      border-radius: 15px; padding: 18px 14px; text-align: center;
+    /* ===== SINGLE FLAGSHIP PRICING ===== */
+    .pricing-wrap { max-width: 640px; margin: 0 auto; }
+    .flagship-card {
+      background: linear-gradient(180deg, var(--teal-pale) 0%, var(--white) 28%);
+      border: 2px solid var(--teal); border-radius: 24px;
+      padding: 30px 28px; box-shadow: var(--shadow-lg);
+      position: relative;
     }
-    .stage-card .num { font-family: 'Cairo', sans-serif; font-weight: 900; font-size: 1.2rem; color: var(--teal); }
-    .stage-card h4 { font-size: 0.94rem; font-weight: 800; margin: 5px 0 6px; }
-    .stage-card p { font-size: 0.79rem; color: var(--muted); line-height: 1.55; }
-
-    /* ===== 3-CHANNEL TABS ===== */
-    .tabs { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
-    .tab-btn {
-      background: var(--white); border: 1.5px solid var(--border-strong); color: var(--slate);
-      font-weight: 800; font-size: 0.88rem; padding: 10px 18px; border-radius: 12px; transition: 0.15s;
+    .flagship-top {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start;
+      gap: 14px; padding-bottom: 20px; border-bottom: 1px solid var(--border);
     }
-    .tab-btn.active { background: var(--teal); border-color: var(--teal); color: #fff; }
-    .tab-panel { display: none; }
-    .tab-panel.active { display: grid; grid-template-columns: 0.95fr 1.25fr; gap: 24px; align-items: center; }
-    .ui-frame {
-      background: var(--white); border: 1.5px solid var(--border-strong);
-      border-radius: 18px; padding: 20px; box-shadow: var(--shadow);
-    }
-    .toggle-pill {
-      display: inline-flex; align-items: center; gap: 6px; padding: 5px 13px; border-radius: 999px;
-      font-size: 0.75rem; font-weight: 800; border: 1.5px solid;
-    }
-    .toggle-pill.on { background: var(--teal-pale); border-color: var(--teal); color: var(--teal-dark); }
-    .toggle-pill.off { background: var(--amber-pale); border-color: var(--amber); color: #92400E; }
-    ul.check { list-style: none; margin-top: 12px; }
-    ul.check li { position: relative; padding-right: 22px; margin-bottom: 8px; font-size: 0.91rem; color: var(--slate-soft); }
-    ul.check li::before { content: "✓"; position: absolute; right: 0; color: var(--teal); font-weight: 900; }
-
-    /* ===== LOSS-FIRST ROI CALCULATOR ===== */
-    .roi-wrap {
-      background: var(--bg); border: 1px solid var(--border); border-radius: 22px;
-      padding: 28px; display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 26px; align-items: start;
-    }
-    .presets { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
-    .preset-btn {
-      background: var(--white); border: 1.5px solid var(--border-strong); color: var(--ink);
-      padding: 6px 14px; border-radius: 999px; font-size: 0.8rem; font-weight: 800;
-    }
-    .preset-btn.active, .preset-btn:hover { background: var(--teal-pale); border-color: var(--teal); color: var(--teal-dark); }
-    .slider-row { margin-bottom: 15px; }
-    .slider-head { display: flex; justify-content: space-between; font-size: 0.86rem; font-weight: 700; margin-bottom: 5px; }
-    .slider-head .val { color: var(--teal); font-family: 'Cairo', sans-serif; font-weight: 900; }
-    input[type="range"] { width: 100%; accent-color: var(--teal); cursor: pointer; }
-    .roi-stack { display: flex; flex-direction: column; gap: 14px; }
-
-    .loss-box {
-      background: var(--red-pale); border: 2px solid #F87171; border-right: 6px solid var(--red);
-      border-radius: 16px; padding: 20px 22px;
-    }
-    .loss-big { font-family: 'Cairo', sans-serif; font-size: 2.1rem; font-weight: 900; color: var(--red-dark); line-height: 1.15; margin: 4px 0; }
-    .loss-split { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
-    .loss-mini { background: var(--white); border: 1px solid var(--red-bdr); border-radius: 10px; padding: 9px 11px; }
-    .loss-mini .ml { font-size: 0.71rem; color: var(--muted); font-weight: 600; }
-    .loss-mini .mv { font-family: 'Cairo', sans-serif; font-size: 1.02rem; font-weight: 900; color: var(--red-dark); margin-top: 2px; }
-
-    .rec-box {
-      background: var(--white); border: 2px solid var(--teal); border-right: 6px solid var(--teal);
-      border-radius: 16px; padding: 20px 22px; box-shadow: var(--shadow);
-    }
-    .rec-big { font-family: 'Cairo', sans-serif; font-size: 2.05rem; font-weight: 900; color: var(--teal); line-height: 1.15; margin: 4px 0; }
-    .rec-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin: 13px 0; }
-    .rec-mini { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 9px 11px; }
-    .rec-mini .ml { font-size: 0.71rem; color: var(--muted); font-weight: 600; }
-    .rec-mini .mv { font-family: 'Cairo', sans-serif; font-size: 1rem; font-weight: 900; color: var(--ink); margin-top: 1px; }
-    .disclaimer { font-size: 0.74rem; color: var(--muted); margin-top: 10px; line-height: 1.6; }
-
-    /* ===== PRICING ===== */
-    .price-card {
-      background: var(--white); border: 1.5px solid var(--border); border-radius: 20px;
-      padding: 26px 22px; display: flex; flex-direction: column; justify-content: space-between;
-      position: relative; box-shadow: var(--shadow-sm);
-    }
-    .price-card.featured {
-      border: 2.5px solid var(--teal);
-      background: linear-gradient(180deg, var(--teal-pale) 0%, var(--white) 34%);
-      transform: translateY(-6px); box-shadow: var(--shadow-lg);
-    }
-    .rec-badge {
-      position: absolute; top: -13px; right: 20px;
-      background: var(--teal); color: #fff; font-family: 'Cairo', sans-serif;
-      font-weight: 800; font-size: 0.75rem; padding: 3px 14px; border-radius: 999px;
-    }
-    .price-amount { font-family: 'Cairo', sans-serif; font-size: 2.15rem; font-weight: 900; color: var(--ink); margin: 8px 0 2px; }
-    .price-card.featured .price-amount { color: var(--teal); }
-    .price-sub { font-size: 0.78rem; color: var(--muted); margin-bottom: 12px; }
-    .setup-pill {
+    .launch-tag {
       display: inline-block; background: var(--amber-pale); border: 1px solid var(--amber-bdr);
-      color: #92400E; font-size: 0.74rem; font-weight: 700; padding: 3px 10px; border-radius: 7px; margin-bottom: 14px;
+      color: #92400E; font-family: 'Cairo', sans-serif; font-size: 0.76rem; font-weight: 800;
+      padding: 4px 12px; border-radius: 999px; margin-bottom: 8px;
     }
-    .price-list { list-style: none; border-top: 1px solid var(--border); padding-top: 14px; margin-bottom: 20px; }
-    .price-list li { font-size: 0.85rem; padding: 6px 20px 6px 0; position: relative; border-bottom: 1px dashed #F1F5F9; color: var(--slate); }
-    .price-list li::before { content: "✓"; position: absolute; right: 0; color: var(--teal); font-weight: 900; }
-    .price-list li.off { color: #94A3B8; }
-    .price-list li.off::before { content: "—"; color: #CBD5E1; }
+    .price-block { text-align: left; }
+    .price-num { font-family: 'Cairo', sans-serif; font-size: 2.35rem; font-weight: 900; color: var(--teal); line-height: 1.1; }
+    .price-num span { font-size: 0.92rem; font-weight: 700; color: var(--slate-soft); }
+    .price-strike { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+    .price-strike s { color: #94A3B8; }
+
+    .price-checks {
+      list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 11px 18px;
+      margin: 22px 0;
+    }
+    .price-checks li {
+      position: relative; padding-right: 22px; font-size: 0.88rem; color: var(--slate); line-height: 1.5;
+    }
+    .price-checks li::before {
+      content: "✓"; position: absolute; right: 0; top: 0;
+      color: var(--teal); font-weight: 900;
+    }
+
+    .roi-anchor {
+      background: var(--bg); border: 1px solid var(--border); border-right: 4px solid var(--teal);
+      border-radius: 13px; padding: 13px 16px; margin-bottom: 22px;
+      font-size: 0.85rem; color: var(--slate); line-height: 1.6;
+    }
+    .roi-anchor strong { color: var(--teal-dark); }
+
+    .upgrade-strip {
+      margin-top: 16px; background: var(--white); border: 1px solid var(--border);
+      border-radius: 16px; padding: 15px 18px; text-align: center;
+      font-size: 0.84rem; color: var(--slate-soft); line-height: 1.6;
+    }
+    .upgrade-strip strong { color: var(--ink); }
 
     /* ===== FAQ ===== */
-    .faq-list { max-width: 820px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; }
-    .faq-item { background: var(--white); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+    .faq-list { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; }
+    .faq-item { background: var(--white); border: 1px solid var(--border); border-radius: 15px; overflow: hidden; }
     .faq-q {
       width: 100%; text-align: right; background: transparent; border: 0;
-      padding: 16px 20px; font-weight: 800; font-size: 0.96rem; color: var(--ink);
+      padding: 16px 20px; font-weight: 800; font-size: 0.95rem; color: var(--ink);
       display: flex; justify-content: space-between; align-items: center; gap: 12px;
     }
-    .faq-q .plus { color: var(--teal); font-size: 1.35rem; transition: transform 0.2s; }
+    .faq-q .plus { color: var(--teal); font-size: 1.3rem; transition: transform 0.2s; flex-shrink: 0; }
     .faq-item.open .faq-q .plus { transform: rotate(45deg); }
-    .faq-a { display: none; padding: 0 20px 16px; font-size: 0.89rem; color: var(--slate-soft); line-height: 1.68; }
+    .faq-a { display: none; padding: 0 20px 16px; font-size: 0.88rem; color: var(--slate-soft); line-height: 1.68; }
     .faq-item.open .faq-a { display: block; }
 
-    /* ===== FINAL BOOKING (LIGHT TEAL GRADIENT) ===== */
+    /* ===== BOOKING + WHATSAPP ===== */
     .book-section {
       background: linear-gradient(135deg, #F0FDFA 0%, #CCFBF1 100%);
-      border-top: 1.5px solid var(--teal-bdr); padding: 70px 0;
+      border-top: 1.5px solid var(--teal-bdr); padding: 64px 0;
     }
-    .book-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 30px; align-items: center; }
+    .book-grid { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 28px; align-items: start; }
+    .check-list { list-style: none; margin: 16px 0 22px; }
+    .check-list li {
+      position: relative; padding-right: 22px; margin-bottom: 9px;
+      font-size: 0.91rem; color: var(--slate);
+    }
+    .check-list li::before { content: "✓"; position: absolute; right: 0; color: var(--teal); font-weight: 900; }
+
+    .founder-mini {
+      background: rgba(255, 255, 255, 0.85); border: 1px solid var(--teal-bdr);
+      border-radius: 16px; padding: 16px 18px; margin-bottom: 18px;
+    }
+    .founder-mini h4 { font-size: 0.96rem; color: var(--ink); margin-bottom: 4px; }
+    .founder-mini p { font-size: 0.83rem; color: var(--slate-soft); line-height: 1.6; }
+
+    .wa-card {
+      background: var(--white); border: 1.5px solid #86EFAC;
+      border-radius: 16px; padding: 16px 18px;
+      display: flex; flex-direction: column; gap: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+    .wa-card-txt { font-size: 0.84rem; color: var(--slate-soft); }
+    .wa-card-txt strong { color: var(--ink); }
+
     .book-box {
       background: var(--white); border: 1.5px solid var(--teal-bdr);
-      border-radius: 20px; padding: 26px; box-shadow: var(--shadow-lg);
+      border-radius: 20px; padding: 20px; box-shadow: var(--shadow-lg);
     }
-    .field { margin-bottom: 12px; }
-    .field label { display: block; font-size: 0.82rem; font-weight: 700; margin-bottom: 4px; color: var(--slate); }
-    .field input, .field select {
-      width: 100%; padding: 10px 12px; border-radius: 10px; border: 1.5px solid var(--border-strong);
-      font-family: inherit; font-size: 0.9rem; color: var(--ink); background: var(--white);
-    }
-    .field input:focus, .field select:focus { outline: none; border-color: var(--teal); }
-    .slot-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .slot-btn {
-      background: var(--bg); border: 1.5px solid var(--border-strong); border-radius: 9px;
-      padding: 8px 6px; font-size: 0.78rem; font-weight: 800; color: var(--slate);
-    }
-    .slot-btn.active { background: var(--teal-pale); border-color: var(--teal); color: var(--teal-dark); }
 
-    footer { background: var(--white); color: var(--muted); padding: 26px 0; font-size: 0.83rem; text-align: center; border-top: 1px solid var(--border); }
+    footer {
+      background: var(--white); color: var(--muted); padding: 24px 0 84px;
+      font-size: 0.82rem; text-align: center; border-top: 1px solid var(--border);
+    }
     footer strong { color: var(--ink); }
 
+    /* Real WhatsApp Floating Button */
     .wa-float {
-      position: fixed; bottom: 20px; left: 20px; z-index: 40;
-      background: var(--green); color: #fff; padding: 11px 17px; border-radius: 999px;
-      font-family: 'Cairo', sans-serif; font-weight: 800; font-size: 0.84rem;
-      box-shadow: 0 12px 28px -8px rgba(22, 163, 74, 0.65);
-      display: inline-flex; align-items: center; gap: 7px;
+      position: fixed; bottom: 18px; left: 18px; z-index: 45;
+      background: #16A34A; color: #fff; padding: 11px 18px; border-radius: 999px;
+      font-family: 'Cairo', sans-serif; font-weight: 800; font-size: 0.85rem;
+      box-shadow: 0 12px 28px -6px rgba(22, 163, 74, 0.65);
+      display: inline-flex; align-items: center; gap: 8px;
+      transition: transform 0.16s ease, background 0.16s ease;
     }
+    .wa-float:hover { background: var(--wa-deep); transform: translateY(-2px); }
 
-    @media (max-width: 900px) {
+    /* ===== MOBILE FIRST POLISH ===== */
+    @media (max-width: 860px) {
       .nav-links { display: none; }
-      .grid-2, .grid-3, .grid-4, .grid-5, .tab-panel.active, .roi-wrap, .book-grid { grid-template-columns: 1fr; }
-      .video-shell { padding: 10px; }
-      .video-stage { aspect-ratio: 16 / 9; min-height: 0; }
-      .unmute-pill { padding: 8px 16px; font-size: 0.82rem; }
-      .price-card.featured { transform: none; }
+      .hero { padding: 26px 0 34px; }
+      .hero-head { margin-bottom: 18px; }
+      .video-shell { padding: 8px; border-radius: 16px; }
+      .video-topbar { font-size: 0.74rem; padding: 2px 4px 8px; }
+      .video-stage { border-radius: 11px; }
+      .unmute-pill { padding: 10px 18px; font-size: 0.84rem; }
+      .hero-ctas { flex-direction: column; max-width: 420px; margin: 0 auto 18px; }
+      .hero-ctas .btn { width: 100%; }
+      .trust-bar { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+      .trust-chip { font-size: 0.75rem; padding: 8px 6px; }
+
+      section { padding: 46px 0; }
+      .grid-2, .book-grid, .price-checks { grid-template-columns: 1fr; }
+      .feat-card { padding: 18px; gap: 13px; }
+      .flagship-card { padding: 22px 18px; }
+      .flagship-top { flex-direction: column; }
+      .price-block { text-align: right; }
+      .book-box { padding: 14px; }
     }
   </style>
 </head>
@@ -370,7 +363,7 @@
   <header class="navbar">
     <div class="container nav-inner">
       <a href="#" class="brand">
-        <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
+        <svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true">
           <rect width="36" height="36" rx="9" fill="#0F766E" />
           <path d="M18 9C13.03 9 9 12.69 9 17.24C9 19.65 10.13 21.82 11.94 23.33L11.1 27L14.97 25.13C15.92 25.36 16.94 25.49 18 25.49C22.97 25.49 27 21.8 27 17.24C27 12.69 22.97 9 18 9Z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round" />
           <path d="M13 17.4H15.5L16.9 14.4L19.1 20.1L20.5 17.4H23" fill="none" stroke="#5EEAD4" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
@@ -381,523 +374,222 @@
         </div>
       </a>
       <nav class="nav-links">
-        <a href="#demo">شوف الديمو</a>
-        <a href="#system">بيشتغل إزاي</a>
-        <a href="#channels">إدارة الاستقبال</a>
-        <a href="#roi">احسب خسارتك</a>
-        <a href="#pricing">الباقات</a>
+        <a href="#demo">الديمو</a>
+        <a href="#features">بتستلم إيه</a>
+        <a href="#pricing">الباقة</a>
+        <a href="#faq">الأسئلة</a>
       </nav>
       <a href="#book" class="btn btn-amber btn-sm">احجز 15 دقيقة ←</a>
     </div>
   </header>
 
-  <!-- ===== HERO + VIDEO DEMO ===== -->
+  <!-- ===== HERO + AUTOPLAY VIDEO ===== -->
   <section class="hero" id="demo">
     <div class="container">
-      <div class="hero-center">
-        <div class="eyebrow">
-          <span class="dot"></span>
-          عرض الإطلاق في مصر: التجهيز والربط والتدريب <strong>0 ج.م</strong> لأول <span class="js-slots">3</span> عيادات بس
-        </div>
+      <div class="hero-head">
         <h1>وقّف تسريب حجوزات إعلاناتك على واتساب — <span>وحوّلها لمواعيد مؤكدة 24/7</span></h1>
         <p class="lead">
-          منظومة مُدارة بالكامل لعيادات <strong>الأسنان والجلدية والليزر</strong> على واجهة <span class="ltr">Meta WhatsApp Cloud API</span> الرسمية — بترد على الفويسات بالعامية المصرية في ثواني، بتتابع اللي سأل ومكملش خلال 24 ساعة، وبتقلل إلغاء آخر لحظة — وتعمل في عيادتك خلال <strong>3–5 أيام عمل</strong>.
+          مساعد استقبال ذكي لعيادات <strong>الأسنان والجلدية والليزر</strong> على <span class="ltr">Meta API</span> الرسمية — يرد على الفويسات والرسائل بالعامية في ثوانٍ، يحجز على جدولك بلا تضارب، ويعمل في عيادتك خلال <strong>3–5 أيام عمل</strong>.
         </p>
-        <div class="hero-ctas">
-          <button class="btn btn-teal" onclick="startDemoVideo()">▶ شوف الديمو العملي (60 ثانية)</button>
-          <a href="#roi" class="btn btn-outline">احسب النزيف الشهري لعيادتك</a>
-        </div>
       </div>
 
       <div class="video-shell" id="videoShell">
         <div class="video-topbar">
-          <div><strong style="color:var(--teal);">●</strong> &nbsp;<strong>ديمو 60 ثانية</strong> — تجربة المريض على واتساب ↔ الحجز والأمان الطبي والتنبيهات</div>
+          <div><span class="live-dot"></span><strong>ديمو عملي (53 ثانية)</strong> — شوفه شغال لايف على واتساب والكاليندر وتليجرام</div>
           <div class="win-dots"><span></span><span></span><span></span></div>
         </div>
+        <div class="video-stage" id="videoStage"></div>
+      </div>
 
-        <div class="video-stage" id="videoStage">
-          <!-- يُحمَّل الفيديو تلقائياً فور فتح الصفحة بصورة الغلاف الحقيقية من الفيديو -->
+      <div class="hero-ctas">
+        <a href="#book" class="btn btn-teal">احجز 15 دقيقة تجربة لايف ←</a>
+        <a href="#" class="btn btn-wa-outline js-wa-link" target="_blank" rel="noopener">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.42a8.225 8.225 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23-1.48 0-2.93-.39-4.19-1.15l-.3-.17-3.12.82.83-3.04-.2-.32a8.188 8.188 0 0 1-1.26-4.38c.01-4.54 3.7-8.24 8.25-8.24m4.52 10.22c-.25-.12-1.47-.72-1.7-.81-.23-.08-.39-.12-.56.13-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.39-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.15.17-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07s.89 2.4 1.01 2.56c.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.07-.1-.23-.17-.48-.29z"/></svg>
+          تواصل معايا على واتساب
+        </a>
+      </div>
+
+      <div class="trust-bar">
+        <div class="trust-chip">✓ ربط رسمي <span class="ltr">Meta API</span></div>
+        <div class="trust-chip">✓ يعمل في 3–5 أيام</div>
+        <div class="trust-chip">✓ ملكية 100% لبياناتك</div>
+        <div class="trust-chip">✓ شهري بدون عقد سنوي</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== WHAT YOUR CLINIC GETS (4 CLEAN CARDS) ===== -->
+  <section id="features">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-pill">بديل عملي للرد المتأخر وبوت القوائم</span>
+        <h2>عيادتك بتستلم إيه بالظبط؟</h2>
+        <p>نظام مُدار بالكامل متفصّل على أسعار وجداول ولهجة عيادتك — من غير ما تبرمج أو تتابع أي حاجة تقنية.</p>
+      </div>
+      <div class="grid-2">
+        <div class="feat-card">
+          <div class="feat-ic">🎤</div>
+          <div>
+            <h3>استقبال فوري 24/7 وفهم الفويس المصري</h3>
+            <p>يرد على استفسارات الإعلانات والفويسات بالعامية في ثوانٍ بالأسعار المعتمدة، يفحص جدول الدكتور أو جهاز الليزر، ويثبّت الحجز على Google Calendar بقفل يمنع أي تضارب.</p>
+          </div>
+        </div>
+        <div class="feat-card">
+          <div class="feat-ic">🛡️</div>
+          <div>
+            <h3>طبقة أمان طبية + تنبيهات Telegram</h3>
+            <p>حماية برمجية تمنع وصف أي دواء أو تشخيص نهائياً، وتصعّد حالات الطوارئ أو إيصالات تحويل <span class="ltr">InstaPay</span> فوراً لجروب تليجرام العيادة للمراجعة في ثانيتين.</p>
+          </div>
+        </div>
+        <div class="feat-card">
+          <div class="feat-ic">📅</div>
+          <div>
+            <h3>استرداد المترددين وحماية الحضور (No-Show)</h3>
+            <p>يتابع اللي سأل عن السعر ومكملش خلال 24 ساعة، ويبعت تذكيرات تلقائية قبل الكشف بأزرار تأكيد مع قائمة انتظار ذكية تملا المواعيد اللي بتتلغي.</p>
+          </div>
+        </div>
+        <div class="feat-card">
+          <div class="feat-ic">📊</div>
+          <div>
+            <h3>فريقك ماسك الدفة + لوحة أرقام لايف</h3>
+            <p>موظفة الاستقبال تقدر توقف الرد الذكي وتدخل بإيدها بضغطة زر، وكل استفسار وحجز بينزل لحظياً في <strong>Google Sheet ملك عيادتك</strong> + تقرير أسبوعي كل جمعة.</p>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ===== TRUST STRIP ===== -->
-  <div class="trust-strip">
-    <div class="container trust-grid">
-      <div class="trust-item">✓ ربط رسمي <span class="ltr">Meta Cloud API</span></div>
-      <div class="trust-item">✓ تشغيل في 3–5 أيام عمل</div>
-      <div class="trust-item">✓ استهلاك الـ AI وتفريغ الصوت علينا</div>
-      <div class="trust-item">✓ فاتورة Meta منفصلة بدون عمولة</div>
-      <div class="trust-item">✓ إصلاح أي عطل خلال 4 ساعات عمل</div>
-      <div class="trust-item">✓ لوحة أرقام لايف ملك العيادة</div>
-      <div class="trust-item">✓ ملكية 100% للرقم والبيانات</div>
-      <div class="trust-item">✓ شهري بدون عقد سنوي</div>
-    </div>
-  </div>
-
-  <!-- ===== PROBLEM ===== -->
-  <section>
+  <!-- ===== FOCUSED SINGLE PRICING CARD ===== -->
+  <section class="white" id="pricing">
     <div class="container">
       <div class="sec-head">
-        <span class="sec-pill red">المشكلة مش في الإعلانات</span>
-        <h2>مريضك بيضيع في 3 لحظات بعد ما يوصل لواتساب</h2>
-        <p>فريق الاستقبال مش مقصّر — طبيعي ينام بالليل وينشغل بمرضى القاعة الصبح. بس الفجوات دي بتكلّفك حجوزات كل يوم.</p>
-      </div>
-      <div class="grid-3">
-        <div class="card">
-          <div class="ic red">🌙</div>
-          <h3>تأخير الرد بالليل ووقت الزحمة</h3>
-          <p>المريض اللي بيبعت 11 بالليل بيسأل 3 أو 4 عيادات في نفس اللحظة، وأول عيادة بترد وتثبّت معاه ميعاد هي اللي بتكسبه.</p>
-        </div>
-        <div class="card">
-          <div class="ic amb">🎤</div>
-          <h3>تراكم الفويسات واللي بيختفي بعد «بكام؟»</h3>
-          <p>الفويسات الطويلة صعب تتسمع وقت الضغط، واللي سأل عن السعر وعمل Seen محدش بيلحق يرجع يتابعه تاني.</p>
-        </div>
-        <div class="card">
-          <div class="ic">📅</div>
-          <h3>إلغاء آخر لحظة (No-Show)</h3>
-          <p>كرسي الدكتور أو جهاز الليزر بيفضى قبلها بساعة عشان مفيش تذكير تلقائي بأزرار تأكيد ولا قائمة انتظار تملأ المكان.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== 5-STAGE MECHANISM ===== -->
-  <section class="white" id="system">
-    <div class="container">
-      <div class="sec-head">
-        <span class="sec-pill">الحل المتكامل</span>
-        <h2>منظومة استرداد حجوزات العيادات — 5 مراحل مع بعض</h2>
-        <p>مش بنبيعلك أداة تبرمجها بنفسك؛ بنجهّز ونديرلك نظام كامل متفصّل على خدمات ولهجة عيادتك في مصر.</p>
-      </div>
-      <div class="grid-5">
-        <div class="stage-card"><div class="num">01</div><h4>التشخيص والتخصيص</h4><p>أسعاركم، خدماتكم، جداول لحد 5 أطباء أو أجهزة، واللهجة اللي بتتكلموا بيها.</p></div>
-        <div class="stage-card"><div class="num">02</div><h4>استقبال فوري محمي</h4><p>رد 24/7 + فهم الفويسات + طبقة أمان طبية تمنع وصف أي دواء وتصعّد الطوارئ.</p></div>
-        <div class="stage-card"><div class="num">03</div><h4>حجز بلا تضارب</h4><p>بالساعة أو أسبقية الحضور من غير ما يتسجل مريضين في نفس الميعاد.</p></div>
-        <div class="stage-card"><div class="num">04</div><h4>استرداد 24 ساعة</h4><p>لمستين متابعة ذكيتين لكل اللي سأل ومكملش — مع احترام ساعات النوم.</p></div>
-        <div class="stage-card" style="border-top-color:var(--amber);"><div class="num" style="color:var(--amber);">05</div><h4>حماية الحضور</h4><p>تذكير 24س بأزرار + 3س باللوكيشن + قائمة انتظار (10 دقايق) + تقرير الجمعة.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== 3 CHANNELS ===== -->
-  <section id="channels">
-    <div class="container">
-      <div class="sec-head">
-        <span class="sec-pill">فريقك ماسك الدفة 100%</span>
-        <h2>3 قنوات واضحة — كل قناة ليها شغلانة واحدة</h2>
-        <p>أرتب وأأمن من موبايل واحد بتلف بيه العيادة. اضغط على أي قناة وشوف شكلها.</p>
+        <span class="sec-pill">باقة واضحة بدون تعقيد</span>
+        <h2>استثمار بسيط — وعداد الـ 30 يوم يبدأ من يوم التشغيل الفعلي</h2>
       </div>
 
-      <div class="tabs">
-        <button class="tab-btn active" onclick="switchTab(0, this)">1 · منصة محادثات العيادة</button>
-        <button class="tab-btn" onclick="switchTab(1, this)">2 · تنبيهات تيليجرام العاجلة</button>
-        <button class="tab-btn" onclick="switchTab(2, this)">3 · لوحة أرقام لايف + تقرير الجمعة</button>
-      </div>
-
-      <div class="tab-panel active" id="tab0">
-        <div>
-          <h3 style="font-size:1.35rem; margin-bottom:8px;">البديل الاحترافي لتطبيق واتساب العادي</h3>
-          <p style="color:var(--slate-soft); font-size:0.93rem;">تطبيق موبايل مخصص + شاشة على كمبيوتر العيادة (زي واتساب ويب وأرتب بكتير) تشوفوا منها كل الشاتات لحظة بلحظة.</p>
-          <ul class="check">
-            <li>أكتر من موظفة استقبال يفتحوا في نفس الوقت عادي.</li>
-            <li>توقّف الرد الذكي وتكمّل هي الكلام بضغطة زر واحدة.</li>
-            <li>سجل كامل للمحادثات قدام الإدارة ومفيش حاجة بتتمسح.</li>
-            <li>اختيارين لرقمك: تربط الأساسي <strong>أو</strong> رقم مخصص للإعلانات وتسيب القديم زي ما هو.</li>
-          </ul>
-        </div>
-        <div class="ui-frame">
-          <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border); padding-bottom:10px; margin-bottom:12px; gap:8px; flex-wrap:wrap;">
-            <div><strong>أ. مريم حسن</strong><div style="font-size:0.74rem; color:var(--muted);">جلسة ليزر · إعلان إنستجرام</div></div>
-            <button id="botToggleBtn" class="toggle-pill on" onclick="toggleBotState()">● الرد الذكي شغال (اضغط للإيقاف)</button>
-          </div>
-          <div class="bub bub-in" style="font-size:0.84rem;">تمام، حجزت يوم التلات الساعة 8 م وبعتّ عربون الحجز على إنستاباي.</div>
-          <div class="bub bub-out" style="font-size:0.84rem;" id="botToggleMsg">تسلمي يا أستاذة مريم ✨ وصل الإيصال وحوّلته فوراً للاستقبال للمراجعة وتأكيد الميعاد مع حضرتك.</div>
-          <div style="font-size:0.74rem; color:var(--muted); margin-top:8px;">جرّب تضغط على الزر فوق عشان تشوف لحظة تسليم الشات للاستقبال.</div>
-        </div>
-      </div>
-
-      <div class="tab-panel" id="tab1">
-        <div>
-          <h3 style="font-size:1.35rem; margin-bottom:8px;">إشعارات فورية في اللحظات المهمة بس</h3>
-          <p style="color:var(--slate-soft); font-size:0.93rem;">بدل ما تراقب مئات الرسايل المتكررة، بتوصل تنبيهات على <span class="ltr">Telegram</span> للاستقبال أو الإدارة لما يحتاج الأمر تدخل بشري فعلاً.</p>
-          <ul class="check">
-            <li>إشعار أول ما مريض يبعت إيصال <span class="ltr">Instapay</span> عشان يتأكد.</li>
-            <li>تصعيد فوري لأي طوارئ أو مضاعفات بعد جلسة.</li>
-            <li>تنبيه لما مريض يطلب يتكلم مع موظف مباشرة.</li>
-          </ul>
-        </div>
-        <div class="ui-frame">
-          <div class="kh" style="font-weight:800; color:var(--teal); margin-bottom:10px; font-size:0.88rem;">قناة التنبيهات العاجلة · Telegram</div>
-          <div class="bub bub-amb" style="font-size:0.82rem;">💳 <strong>تأكيد تحويل:</strong> أ. مريم حسن بعتت إيصال <span class="ltr">Instapay</span> — افتح منصة المحادثات للتأكيد.</div>
-          <div class="bub bub-red" style="font-size:0.82rem;">🚨 <strong>تصعيد طبي عاجل:</strong> مريض بيبلغ عن تورّم بعد خلع إمبارح — تم إيقاف الرد الذكي وتحويله للاستقبال.</div>
-          <div class="bub bub-in" style="font-size:0.82rem;">📅 <strong>قائمة الانتظار:</strong> ميعاد الخميس 6:00 م اللي اتلغى اتملى تلقائي بمريض تاني.</div>
-        </div>
-      </div>
-
-      <div class="tab-panel" id="tab2">
-        <div>
-          <h3 style="font-size:1.35rem; margin-bottom:8px;">لوحة أرقام لايف 24/7 (Google Sheet) + تقرير الجمعة</h3>
-          <p style="color:var(--slate-soft); font-size:0.93rem;">في كل الباقات بتستلم <strong>Google Sheet لايف ملك عيادتك 100%</strong> (لوحة أرقام + سجل ليدز + جدول حجوزات بيتحدث لحظة بلحظة) بالإضافة لتقرير الجمعة التنفيذي على إيميلك.</p>
-          <ul class="check">
-            <li>كام ليد فريد جديد دخل الأسبوع ده.</li>
-            <li>كام حجز اتأكد واتعدّل واتلغى.</li>
-            <li>نتايج المتابعة خلال 24 ساعة وقائمة الانتظار.</li>
-          </ul>
-        </div>
-        <div class="ui-frame">
-          <div style="border-bottom:1px solid var(--border); padding-bottom:8px; margin-bottom:12px; display:flex; justify-content:space-between; font-size:0.8rem;">
-            <strong>📧 التقرير الأسبوعي — أداء الحجوزات</strong>
-            <span style="color:var(--muted);">مثال توضيحي</span>
-          </div>
-          <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:10px; text-align:center;">
-            <div style="background:var(--teal-pale); border:1px solid var(--teal-bdr); padding:12px; border-radius:10px;"><div style="font-size:0.72rem; color:var(--muted);">استفسارات جديدة</div><strong class="kh" style="font-size:1.3rem; color:var(--teal);">128</strong></div>
-            <div style="background:var(--green-soft); border:1px solid var(--green-bdr); padding:12px; border-radius:10px;"><div style="font-size:0.72rem; color:var(--muted);">حجوزات مؤكدة</div><strong class="kh" style="font-size:1.3rem; color:var(--green-dark);">34</strong></div>
-            <div style="background:var(--amber-pale); border:1px solid var(--amber-bdr); padding:12px; border-radius:10px;"><div style="font-size:0.72rem; color:var(--muted);">مواعيد اتلحقت</div><strong class="kh" style="font-size:1.3rem; color:var(--amber-dark);">5</strong></div>
-          </div>
-          <p style="font-size:0.74rem; color:var(--muted); margin-top:10px;">* الأرقام دي للمعاينة بس عشان تشوف شكل التقرير اللي بيوصل كل جمعة.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== LOSS-FIRST INTERACTIVE ROI CALCULATOR ===== -->
-  <section class="white" id="roi">
-    <div class="container">
-      <div class="sec-head">
-        <span class="sec-pill red">الخسارة أولاً — بأرقام عيادتك</span>
-        <h2>كم جنيه بيتساب على الترابيزة كل شهر قبل ما نتكلم عن أي مكسب؟</h2>
-        <p>اختار تخصصك وحرّك الأرقام التقريبية عشان تشوف <strong>حجم النزيف الحالي أولاً</strong> (بسعر الإعلان <span class="ltr">CPL</span> بس لليدز المتسربة عشان منضخّمش)، وبعدها الجزء المتحفظ اللي تقدر ترجّعه.</p>
-      </div>
-
-      <div class="roi-wrap">
-        <div>
-          <div class="presets">
-            <button class="preset-btn" onclick="applyPreset(1500, 450, 45, 110, this)">أسنان (1,500 ج.م)</button>
-            <button class="preset-btn active" onclick="applyPreset(2200, 500, 50, 120, this)">جلدية وليزر (2,200 ج.م)</button>
-            <button class="preset-btn" onclick="applyPreset(5000, 260, 90, 60, this)">زراعة / تجميل كبرى (5,000 ج.م)</button>
-          </div>
-
-          <div class="slider-row">
-            <div class="slider-head"><span>رسايل واتساب الجديدة في الشهر</span><span class="val" id="outLeads">500 ليد</span></div>
-            <input type="range" id="inLeads" min="150" max="2000" step="50" value="500" oninput="calcROI()" />
-          </div>
-          <div class="slider-row">
-            <div class="slider-head"><span>متوسط تكلفة الليد من الإعلان (CPL)</span><span class="val" id="outCPL">50 ج.م</span></div>
-            <input type="range" id="inCPL" min="20" max="200" step="5" value="50" oninput="calcROI()" />
-          </div>
-          <div class="slider-row">
-            <div class="slider-head"><span>نسبة التأخير بالليل أو الاختفاء بعد «بكام؟»</span><span class="val" id="outLeak">35%</span></div>
-            <input type="range" id="inLeak" min="15" max="60" step="5" value="35" oninput="calcROI()" />
-          </div>
-          <div class="slider-row">
-            <div class="slider-head"><span>إجمالي الحجوزات في الشهر</span><span class="val" id="outBook">120 حجز</span></div>
-            <input type="range" id="inBook" min="30" max="400" step="10" value="120" oninput="calcROI()" />
-          </div>
-          <div class="slider-row">
-            <div class="slider-head"><span>نسبة الغياب المفاجئ (No-Show)</span><span class="val" id="outNS">20%</span></div>
-            <input type="range" id="inNS" min="5" max="40" step="5" value="20" oninput="calcROI()" />
-          </div>
-          <div class="slider-row">
-            <div class="slider-head"><span>متوسط قيمة المريض / الجلسة</span><span class="val" id="outVal">2,200 ج.م</span></div>
-            <input type="range" id="inVal" min="600" max="10000" step="100" value="2200" oninput="calcROI()" />
-          </div>
-          <p class="disclaimer">
-            <strong>للشفافية:</strong> الليدز المتسربة محسوبة <strong>بسعر الإعلان بس (<span class="ltr">CPL</span>)</strong> عشان منحسبهاش مرتين. الاسترداد محسوب بنسب متحفظة (5% من الليدز المتسربة + 25% من الغياب في باقة CliniFlow Core) ودي أرقام تقديرية مش ضمان تعاقدي لعدد حجوزات. فاتورة Meta الرسمية منفصلة على حساب العيادة بدون عمولة.
-          </p>
-        </div>
-
-        <div class="roi-stack">
-          <div class="loss-box">
-            <div class="kh" style="font-size:0.8rem; color:var(--red-dark); font-weight:800;">● 1 · المعرّض للنزيف شهرياً دلوقتي</div>
-            <div class="loss-big" id="resLoss">61,550 ج.م / شهر</div>
-            <div style="font-size:0.79rem; color:#7F1D1D; font-weight:600;" id="resLossYr">يعني ≈ 738,600 ج.م في السنة · من إعلانات 25,000 ج.م/ش</div>
-            <div class="loss-split">
-              <div class="loss-mini">
-                <div class="ml" id="lblWastedAd">إعلان 175 ليد متسرب (CPL)</div>
-                <div class="mv" id="resWastedAd">8,750 ج.م</div>
-              </div>
-              <div class="loss-mini">
-                <div class="ml" id="lblLostNS">24 موعد غياب (No-Show)</div>
-                <div class="mv" id="resLostNS">52,800 ج.م</div>
-              </div>
+      <div class="pricing-wrap">
+        <div class="flagship-card">
+          <div class="flagship-top">
+            <div>
+              <span class="launch-tag">★ عرض الإطلاق لأول <span class="js-slots">3</span> عيادات · التجهيز والربط 0 ج.م</span>
+              <h3 class="ltr" style="font-size:1.55rem; color:var(--ink);">CliniFlow Core</h3>
+              <p style="font-size:0.84rem; color:var(--muted); margin-top:2px;">فرع واحد (حتى 5 أطباء أو أجهزة) · 1,200 ليد فريد/شهر</p>
+            </div>
+            <div class="price-block">
+              <div class="price-num">5,000 <span>ج.م / شهر</span></div>
+              <div class="price-strike">بدلاً من <s>6,500 ج.م</s> · شامل استهلاك الـ AI والصوت</div>
             </div>
           </div>
 
-          <div class="rec-box">
-            <div class="kh" style="font-size:0.8rem; color:var(--teal-dark); font-weight:800;">✓ 2 · يكفي استرداد جزء بسيط متحفظ بباقة CliniFlow Core</div>
-            <div class="rec-big" id="resRev">33,000 ج.م / شهر</div>
-            <div style="font-size:0.79rem; color:var(--teal-dark); font-weight:600;" id="resCases">≈ 15 حالة في الشهر (9 متابعة + 6 حماية غياب)</div>
+          <ul class="price-checks">
+            <li>استقبال واتساب 24/7 وتفريغ فويسات (شامل الـ AI)</li>
+            <li>حجز ذكي بلا تضارب على Google Calendar</li>
+            <li>طبقة أمان طبية + تنبيهات الطوارئ وإيصالات <span class="ltr">InstaPay</span></li>
+            <li>متابعة غير الحاجزين 24س + تذكيرات No-Show وقائمة انتظار</li>
+            <li>لوحة أرقام لايف (Google Sheet ملك العيادة) + تقرير الجمعة</li>
+            <li>مراقبة يومية وإصلاح أي عطل خلال 4 ساعات عمل · بدون عقد سنوي</li>
+          </ul>
 
-            <div class="rec-grid">
-              <div class="rec-mini"><div class="ml">اشتراك CliniFlow Core</div><div class="mv">5,000 ج.م</div></div>
-              <div class="rec-mini"><div class="ml">الصافي بعد الاشتراك</div><div class="mv" id="resNet" style="color:var(--green-dark);">+28,000 ج.م</div></div>
-              <div class="rec-mini"><div class="ml">العائد التقديري</div><div class="mv" id="resMult">6.6×</div></div>
-              <div class="rec-mini"><div class="ml">نقطة التعادل</div><div class="mv" id="resBE" style="color:var(--amber-dark);">3 حالات بس</div></div>
-            </div>
-            <a href="#book" class="btn btn-amber" style="width:100%;">احجز 15 دقيقة على Google Meet ←</a>
+          <div class="roi-anchor">
+            <strong>حسبة بسيطة:</strong> حالة فينير واحدة أو 3 جلسات ليزر مستردّة في الشهر تغطّي الاشتراك بالكامل — مقارنة بـ <strong>7,000–10,000 ج.م/شهر</strong> لتكلفة موظف شيفت ليلي تقليدي.
           </div>
+
+          <a href="#book" class="btn btn-teal" style="width:100%; padding:14px;">احجز 15 دقيقة وتأكّد بنفسك لايف ←</a>
+        </div>
+
+        <div class="upgrade-strip">
+          <strong>عندك أكتر من فرع</strong> أو محتاج رد آلي على إنستجرام وفيسبوك وحملات إنعاش للمرضى القدامى؟<br />
+          متاح باقات الترقية (<strong>Revenue Engine</strong> و<strong>Clinic OS</strong>) — بنشوف الأنسب لحجم عيادتك في مكالمة الـ 15 دقيقة.
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ===== PRICING ===== -->
-  <section id="pricing">
+  <!-- ===== SHORT FAQ (4 ESSENTIAL QUESTIONS) ===== -->
+  <section id="faq">
     <div class="container">
       <div class="sec-head">
-        <span class="sec-pill">الباقات والاستثمار الشهري</span>
-        <h2>تسعير واضح — عدّ الـ 30 يوم بيبدأ من يوم التشغيل الفعلي بس</h2>
-        <p>الاشتراك شامل استهلاك الذكاء الاصطناعي وتفريغ الفويسات بالكامل (ضمن الاستخدام العادل)، ومن غير عقد سنوي.</p>
-      </div>
-
-      <div class="grid-3">
-        <!-- Level 3: Clinic OS -->
-        <div class="price-card">
-          <div>
-            <div class="kh" style="font-size:0.78rem; font-weight:700; color:var(--muted);">المستوى 3 · الفروع والإدارة الذكية</div>
-            <h3 class="ltr" style="font-size:1.35rem;">Clinic OS</h3>
-            <div class="price-amount">16,000 <span style="font-size:0.9rem; font-weight:600; color:var(--muted);">ج.م / شهر</span></div>
-            <div class="price-sub">3,500 ليد/شهر · حتى فرعين (10 موارد)</div>
-            <div class="setup-pill">التجهيز والربط: 0 ج.م لأول <span class="js-slots">3</span> عيادات (بعدها 3,000)</div>
-            <ul class="price-list">
-              <li>كل مزايا <strong>Revenue Engine</strong> (شامل الـ AI)</li>
-              <li>تغطية حتى <strong>فرعين</strong> (أو 10 أطباء/أجهزة)</li>
-              <li><strong>AI QA Auditor:</strong> تقييم ليلي لأداء الاستقبال في تليجرام</li>
-              <li><strong>Executive Data Agent:</strong> بوت تليجرام يسأل عن أرقام العيادة بالصوت</li>
-              <li>مراجعة وتنبيه إيصالات <span class="ltr">Instapay</span> + مراجعة شهرية لايف</li>
-              <li>مراقبة يومية وإصلاح أي عطل خلال <strong>4 ساعات عمل</strong></li>
-            </ul>
-          </div>
-          <a href="#book" onclick="selectPkg('Clinic OS (16,000 ج.م)')" class="btn btn-outline" style="width:100%;">اختار Clinic OS</a>
-        </div>
-
-        <!-- Level 2: Revenue Engine -->
-        <div class="price-card">
-          <div>
-            <div class="kh" style="font-size:0.78rem; font-weight:700; color:var(--teal-dark);">المستوى 2 · مضاعفة الإيرادات (الترقية)</div>
-            <h3 class="ltr" style="font-size:1.35rem;">Revenue Engine</h3>
-            <div class="price-amount">11,500 <span style="font-size:0.9rem; font-weight:600; color:var(--muted);">ج.م / شهر</span></div>
-            <div class="price-sub">2,000 ليد/شهر · فرع واحد (5 موارد)</div>
-            <div class="setup-pill">خيار دخول سلس: أول حملة إنعاش بـ 4,000 ج.م</div>
-            <ul class="price-list">
-              <li>كل مزايا <strong>CliniFlow Core</strong> (شامل الـ AI)</li>
-              <li><strong>Omnichannel Capture:</strong> رد فوري على كومنتات ورسايل IG &amp; FB</li>
-              <li><strong>LTV &amp; Reactivation:</strong> حملات إنعاش المرضى القدامى (Dead-DB)</li>
-              <li>وكيل تجديد الجلسات التلقائي (ليزر 28 يوم / فيلر / أسنان)</li>
-              <li><strong>5-Star Review Harvester:</strong> رفع تقييمات Google Maps وحماية السمعة</li>
-              <li>مراقبة يومية وإصلاح خلال <strong>4 ساعات عمل</strong></li>
-            </ul>
-          </div>
-          <a href="#book" onclick="selectPkg('Revenue Engine (11,500 ج.م)')" class="btn btn-outline" style="width:100%;">اختار Revenue Engine</a>
-        </div>
-
-        <!-- Level 1: CliniFlow Core (Recommended Entry) -->
-        <div class="price-card featured">
-          <span class="rec-badge">★ نقطة البداية · عرض أول 3 عيادات</span>
-          <div>
-            <div class="kh" style="font-size:0.78rem; font-weight:800; color:var(--teal);">المستوى 1 · سد تسريب الإعلانات</div>
-            <h3 class="ltr" style="font-size:1.4rem;">CliniFlow Core</h3>
-            <div class="price-amount">5,000 <span style="font-size:0.9rem; font-weight:600; color:var(--teal);">ج.م / شهر</span></div>
-            <div class="price-sub">1,200 ليد/شهر · فرع واحد (5 موارد) · السعر القياسي: 6,500 ج.م</div>
-            <div class="setup-pill">التجهيز والربط والتدريب 0 ج.م لأول <span class="js-slots">3</span> عيادات</div>
-            <ul class="price-list">
-              <li>استقبال واتساب 24/7 وتفريغ فويسات (<strong>شامل الـ AI</strong>)</li>
-              <li>حجز ذكي بلا تضارب (لحد <strong>5 أطباء أو أجهزة</strong>)</li>
-              <li>طبقة أمان طبية برمجية + تصعيد الطوارئ فوراً</li>
-              <li>منصة محادثات العيادة + تنبيهات <span class="ltr">Telegram</span></li>
-              <li>متابعة غير الحاجزين 24س + <strong>قاتل No-Show وقائمة انتظار</strong></li>
-              <li><strong>لوحة أرقام لايف (Google Sheet ملك العيادة)</strong> + تقرير الجمعة</li>
-              <li>مراقبة يومية وإصلاح خلال <strong>4 ساعات عمل</strong></li>
-              <li>وسادة طوارئ غير مخصومة (<strong>50 ليد أو 48 ساعة</strong>)</li>
-            </ul>
-          </div>
-          <a href="#book" onclick="selectPkg('CliniFlow Core (5,000 ج.م — إطلاق)')" class="btn btn-teal" style="width:100%;">ابدأ بباقة Core ←</a>
-        </div>
-      </div>
-
-      <div style="text-align:center; margin-top:20px; font-size:0.84rem; color:var(--slate-soft);">
-        نظام واحد بفاتورة واحدة وترقية مرنة · شرائح توسع: <strong>300 ليد صافية بـ 1,000 ج.م</strong> (الرصيد اللي متستخدموش بيترحّل للشهر الجاي) &nbsp;·&nbsp;
-        <strong>Enterprise (أكتر من فرعين):</strong> تسعير مخصص &nbsp;·&nbsp;
-        <em>للمقارنة: شيفت ليلي تقليدي في مصر بيكلف 7,000–10,000 ج.م/شهر.</em>
-      </div>
-
-      <div class="grid-2" style="margin-top:22px; gap:16px;">
-        <div class="card" style="padding:18px 20px; background:var(--teal-pale); border-color:var(--teal-bdr); border-right:4px solid var(--teal);">
-          <h4 style="font-size:0.93rem; color:var(--teal-dark); margin-bottom:6px;">شفافية الـ AI وفاتورة Meta (تسعير مصر بعد 1 أكتوبر 2026)</h4>
-          <p style="font-size:0.82rem; color:var(--slate); line-height:1.65;">
-            الاشتراك الشهري شامل <strong>استهلاك نماذج الذكاء الاصطناعي وتفريغ الصوت بالكامل</strong> (استخدام عادل لحد 15 رد لكل ليد فريد). أما فاتورة <span class="ltr">Meta WhatsApp Cloud API</span> فدي <strong>منفصلة وبتدفعها مباشرة بسعرها الرسمي من غير أي عمولة علينا</strong> بكريديت كارد العيادة جوه حسابها في Meta: محادثات إعلانات <span class="ltr">Click-to-WhatsApp</span> مجانية جوه نافذة الدخول المجانية، وليك أول <strong>1,000 رد خدمي/رقم/شهر مجاناً</strong> للباقي، وأي رد زيادة أو قالب تذكير (<span class="ltr">Utility</span>) بـ <strong class="ltr">$0.0036</strong>/رسالة (+ 14% ضريبة قيمة مضافة لو البطاقة الضريبية و<span class="ltr">UIN</span> مش متسجلين). قوالب التسويق (<span class="ltr">Marketing</span>) بـ <span class="ltr">$0.0644</span> بموافقة المريض المسبقة فقط.
-          </p>
-        </div>
-        <div class="card" style="padding:18px 20px; background:var(--amber-pale); border-color:var(--amber-bdr); border-right:4px solid var(--amber);">
-          <h4 style="font-size:0.93rem; color:#92400E; margin-bottom:6px;">وسادة الطوارئ غير المخصومة (50 ليد أو 48 ساعة)</h4>
-          <p style="font-size:0.82rem; color:var(--slate); line-height:1.65;">
-            عشان إعلاناتك متقفش فجأة، بيبعتلك النظام تنبيه أوتوماتيك على <strong>Telegram والإيميل</strong> عند <strong>80%</strong> (960 في Core · 1,600 في Revenue Engine · 2,800 في Clinic OS) و<strong>100%</strong> من الحصة، وبعدها بتشتغل حماية مؤقتة مجانية <strong>لحد 50 ليد أو 48 ساعة لكل فرع</strong> (أيهما أقرب — <strong>ومش بتتخصم أبداً من الشهر الجديد ولا من شريحة التوسع</strong>). لو خلصت الوسادة، الشاتات الجديدة بتتحوّل بأمان للاستقبال البشري في منصة المحادثات (صفر رسايل ضايعة).
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== TIMELINE + FOUNDER ===== -->
-  <section class="white">
-    <div class="container">
-      <div class="sec-head">
-        <span class="sec-pill">خطة التشغيل</span>
-        <h2>عيادتك تطلع لايف خلال 3 – 5 أيام عمل</h2>
-        <p>ربط وتوثيق <span class="ltr">Meta</span> وربط الكارت بنعملهم معاك لايف في 15 دقيقة — والـ 30 يوم اشتراك مش بيبدأوا غير يوم الانطلاق الفعلي.</p>
-      </div>
-      <div class="grid-4" style="margin-bottom:26px;">
-        <div class="card" style="background:var(--bg);"><div class="kh" style="color:var(--muted); font-size:0.78rem; font-weight:800;">اليوم 1</div><h3>جلسة التخصيص</h3><p>نستلم الأسعار وجداول لحد 5 موارد واللهجة اللي بتحبوا تردّوا بيها.</p></div>
-        <div class="card" style="background:var(--bg);"><div class="kh" style="color:var(--teal); font-size:0.78rem; font-weight:800;">اليوم 2 – 3</div><h3>الربط والبناء</h3><p>الربط الرسمي على <span class="ltr">Meta Cloud API</span> وتجهيز منصة المحادثات وتليجرام والإيميل.</p></div>
-        <div class="card" style="background:var(--bg);"><div class="kh" style="color:var(--amber-dark); font-size:0.78rem; font-weight:800;">اليوم 4</div><h3>التجربة والتدريب</h3><p>تجرّب قدامنا الفويسات والحجز والإلغاء والأمان الطبي + تدريب سريع للاستقبال.</p></div>
-        <div class="card" style="background:var(--green-pale); border-color:var(--green-bdr);"><div class="kh" style="color:var(--green-dark); font-size:0.78rem; font-weight:800;">اليوم 5 · انطلاق</div><h3>Go-Live</h3><p>يبدأ يستقبل مرضاك فعلياً، ومن اليوم ده بس يبدأ عدّ الـ 30 يوم.</p></div>
-      </div>
-
-      <div class="card" style="background:var(--teal-pale); border-color:var(--teal-bdr); display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:18px;">
-        <div style="max-width:740px;">
-          <div class="kh" style="font-size:0.78rem; font-weight:800; color:var(--teal-dark); margin-bottom:4px;">مين ورا <span class="js-brand">CliniFlow</span>؟</div>
-          <h3 style="font-size:1.18rem; margin-bottom:6px;"><span class="js-founder">أحمد الشرقاوي</span> — شريك أنظمة تشغيل ونمو العيادات</h3>
-          <p style="font-size:0.9rem; color:var(--slate);">خلفية عملية في القطاع الطبي، مع خبرة فعلية في إدارة حملات التسويق الأدائي على <span class="ltr">Meta</span> في مجالات الرعاية والعناية الطبية والتجارة الإلكترونية وبناء أنظمة التشغيل والأتمتة. فاهمين تكلفة الليد وطبيعة المريض المصري سوا.</p>
-        </div>
-        <a href="#book" class="btn btn-teal">اتكلم مع <span class="js-founder-first">أحمد</span> مباشرة ←</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== FAQ ===== -->
-  <section>
-    <div class="container">
-      <div class="sec-head">
-        <span class="sec-pill">أسئلة بتتكرر كتير</span>
-        <h2>كل اللي محتاج تطمّن له قبل ما تبدأ</h2>
+        <span class="sec-pill">أسئلة سريعة</span>
+        <h2>أهم 4 أسئلة قبل ما تحجز الديمو</h2>
       </div>
       <div class="faq-list">
         <div class="faq-item open">
           <button class="faq-q" onclick="toggleFaq(this)"><span>يعني هفصل رقم واتساب العيادة عن الموبايل؟</span><span class="plus">+</span></button>
-          <div class="faq-a">الربط الرسمي على <span class="ltr">Meta Cloud API</span> بيحتاج رقم مش مربوط بتطبيق واتساب العادي عشان يحميه من الحظر، لكنك بتاخد بديل أرتب: <strong>منصة محادثات العيادة</strong> (تطبيق موبايل + شاشة على الكمبيوتر زي واتساب ويب) تشوف منها كل الشاتات وتوقف الرد الذكي وتدخل بإيدك بضغطة زر. ولو تحب، اربط <strong>رقم مخصص للإعلانات</strong> وسيب رقمك القديم زي ما هو.</div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-q" onclick="toggleFaq(this)"><span>عندي استقبال أو مودريتور — ده هيمشّيهم؟</span><span class="plus">+</span></button>
-          <div class="faq-a">خالص. النظام شغال كمساعد ليلي ووقت الزحمة يشيل أسئلة «بكام؟ والعنوان فين؟» والفويسات الطويلة ويتابع اللي اختفى، عشان فريقك يركّز مع المرضى اللي في القاعة وتأكيد التحويلات والحالات اللي محتاجة إقناع بشري.</div>
+          <div class="faq-a">الربط الرسمي على <span class="ltr">Meta Cloud API</span> بيحمي رقمك من الحظر وبيشتغل عبر منصة محادثات مخصصة على الموبايل والكمبيوتر يفتحها أكتر من موظفة استقبال وتقدر توقف الرد الذكي بضغطة زر. ولو تحب، اربط <strong>رقم مخصص للإعلانات</strong> وسيب رقمك القديم كما هو.</div>
         </div>
         <div class="faq-item">
           <button class="faq-q" onclick="toggleFaq(this)"><span>ممكن يغلط ويوصف دواء أو يشخّص مريض؟</span><span class="plus">+</span></button>
-          <div class="faq-a">لأ — في <strong>طبقة أمان طبية برمجية</strong> بتفحص كل رد قبل ما يتبعت؛ بتمنع وصف أي دواء أو مضاد حيوي أو جرعة أو تشخيص، ومش بتفسّر فحوصات أو تحاليل طبية — وأي طوارئ أو مضاعفات بعد جلسة بتتصعّد للاستقبال فوراً بتنبيه تليجرام.</div>
+          <div class="faq-a">مستحيل — في <strong>طبقة أمان طبية برمجية</strong> بتمنع وصف أي دواء أو مضاد حيوي أو جرعة أو تشخيص، وأي حالة طوارئ أو مضاعفات بعد جلسة بتوقف البوت وتتصعّد فوراً على Telegram العيادة.</div>
         </div>
         <div class="faq-item">
-          <button class="faq-q" onclick="toggleFaq(this)"><span>الاشتراك شامل توكنز الـ AI ورسوم Meta؟ وفي رسوم مخفية؟</span><span class="plus">+</span></button>
-          <div class="faq-a"><strong>الـ AI وتفريغ الصوت:</strong> مشمولين بالكامل في الاشتراك الشهري (استخدام عادل لحد 15 رد لكل ليد فريد) ومش محتاج تفتح أي حسابات تقنية.<br /><strong>رسوم Meta (تسعير مصر بعد 1 أكتوبر 2026):</strong> منفصلة وبتدفعها مباشرة بسعرها الرسمي بدون أي عمولة علينا عبر كريديت كارد العيادة في حسابها بـ Meta. إعلانات <span class="ltr">Click-to-WhatsApp</span> مجانية في نافذة الدخول المجانية، وأول <strong>1,000 رد خدمي/رقم/شهر مجاناً</strong> للرسايل التانية، وأي رد إضافي أو قالب تذكير (<span class="ltr">Utility</span>) بـ <strong class="ltr">$0.0036</strong> للرسالة (+ 14% ضريبة قيمة مضافة لو البطاقة الضريبية و<span class="ltr">UIN</span> مش متسجلين). قوالب التسويق (<span class="ltr">Marketing</span>) بـ <span class="ltr">$0.0644</span> ومش بتتبعت غير بموافقة المريض المسبقة.</div>
+          <button class="faq-q" onclick="toggleFaq(this)"><span>الاشتراك شامل استهلاك الـ AI ورسوم Meta؟</span><span class="plus">+</span></button>
+          <div class="faq-a"><strong>استهلاك الـ AI وتفريغ الصوت:</strong> مشمول بالكامل في الاشتراك الشهري. أما <strong>رسوم Meta الرسمية</strong> فتُدفع مباشرة من كارت العيادة داخل حسابها في Meta بدون أي عمولة علينا (ومحادثات إعلانات <span class="ltr">Click-to-WhatsApp</span> مجانية داخل نافذة الدخول المجانية + 1,000 رد خدمي مجاناً شهرياً).</div>
         </div>
         <div class="faq-item">
-          <button class="faq-q" onclick="toggleFaq(this)"><span>الليد بيتحسب إزاي؟ ولو الحصة خلصت هيحصل إيه؟</span><span class="plus">+</span></button>
-          <div class="faq-a">الليد هو رقم مريض فريد يتواصل خلال الـ 30 يوم (لو نفس المريض بعت 50 رسالة بيتحسب ليد واحد بس). بيوصلك تنبيه أوتوماتيك عند <strong>80%</strong> و<strong>100%</strong>، وبتشتغل <strong>وسادة طوارئ مجانية لحد 50 ليد أو 48 ساعة لكل فرع (أيهما أقرب) — ومش بتتخصم أبداً من الشهر الجاي ولا من شريحة التوسع</strong>. بعدها المحادثات الجديدة بتتحوّل بأمان للاستقبال في منصة المحادثات لحين التجديد أو إضافة شريحة توسع (300 ليد صافية بـ 1,000 ج.م، رصيدها بيترحّل).</div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-q" onclick="toggleFaq(this)"><span>إيه الضمان وسياسة الدفع والإلغاء والدعم الفني؟</span><span class="plus">+</span></button>
-          <div class="faq-a">الدفع شهري مقدم (<span class="ltr">Instapay</span> أو تحويل بنكي) <strong>من غير عقد سنوي</strong>، وعدّ الـ 30 يوم بيبدأ من يوم الـ <span class="ltr">Go-Live</span> بس بعد ما تختبر كل حاجة في اليوم الرابع وتوافق عليها (مفيش استرداد بعد بدء أعمال التجهيز والربط وتدريب الفريق). نوفر <strong>مراقبة يومية للنظام وإصلاح أي عطل تقني خلال 4 ساعات عمل</strong>، مع بقاء الرقم وحساب Meta وشيت البيانات اللايف ملكاً 100% للعيادة، مع دعم فني مباشر على واتساب ومتابعة مستمرة لاستقرار التشغيل.</div>
+          <button class="faq-q" onclick="toggleFaq(this)"><span>التشغيل بياخد قد إيه؟ وإيه الضمان؟</span><span class="plus">+</span></button>
+          <div class="faq-a">التجهيز والربط بياخد <strong>3–5 أيام عمل</strong>؛ في اليوم الرابع بتختبر الفويسات والحجز والأمان الطبي بنفسك قبل الانطلاق، وعداد الـ 30 يوم مش بيبدأ غير يوم الـ Go-Live. الاشتراك شهري بدون عقد سنوي، مع ملكية 100% لرقمك وبياناتك ودعم فني مباشر.</div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ===== FINAL BOOKING CTA (15 MIN ON GOOGLE MEET) ===== -->
+  <!-- ===== FINAL BOOKING + WHATSAPP CTA ===== -->
   <section class="book-section" id="book">
     <div class="container book-grid">
       <div>
-        <div class="eyebrow" style="background:var(--white); border-color:var(--teal-bdr); color:var(--teal-dark);">
-          <span class="dot" style="background:var(--teal);"></span>
-          15 دقيقة بس · لايف على Google Meet · بدون أي التزام
-        </div>
-        <h2 style="font-size:clamp(1.65rem,3.2vw,2.4rem); font-weight:900; margin-bottom:12px; color:var(--ink);">
-          احجز 15 دقيقة وجرّب النظام لايف على أسئلة عيادتك
+        <h2 style="font-size:clamp(1.55rem,3vw,2.2rem); font-weight:900; margin-bottom:10px; color:var(--ink);">
+          جرّبه لايف بصوتك على أسئلة عيادتك في 15 دقيقة
         </h2>
-        <p style="color:var(--slate); font-size:0.98rem; margin-bottom:16px;">
-          بدل الكلام النظري، نفتح <strong>Google Meet</strong> لمدة ربع ساعة وتختبره بنفسك قبل ما تاخد أي قرار:
+        <p style="color:var(--slate); font-size:0.95rem;">
+          بدل الكلام النظري، نفتح <strong>Google Meet</strong> لمدة ربع ساعة وتختبر النظام بنفسك قبل ما تاخد أي قرار:
         </p>
-        <ul class="check">
-          <li><strong>تحدي لايف (5 د):</strong> ارميلي أصعب فويس أو سؤال مريض وشوف الرد ومنصة المحادثات وتنبيه تليجرام على الهوا.</li>
+        <ul class="check-list">
+          <li><strong>تحدي لايف (5 د):</strong> ابعت أصعب سؤال أو فويس مريض وشوف الرد والحجز وتنبيه تليجرام على الهوا.</li>
           <li><strong>اختبار الأمان الطبي (3 د):</strong> جرّب تسأله عن دواء أو طوارئ وتأكد من الحماية بعينك.</li>
-          <li><strong>حسبة خسارة واسترداد مخصصة (5 د):</strong> نحسب بأرقام عيادتك كام حالة بس تغطّي الاشتراك.</li>
-          <li><strong>قرارك براحتك (2 د):</strong> لو شايف إنه هيفرق معاك نبدأ في أيام — ولو لأ نقول لبعض شكراً بكل ود.</li>
+          <li><strong>حسبة عائد مخصصة (5 د):</strong> نحسب بأرقام عيادتك الحقيقية هل هيفرق معاك فعلاً ولا لأ.</li>
         </ul>
+
+        <div class="founder-mini">
+          <h4><span class="js-founder">أحمد الشرقاوي</span> — مؤسس <span class="js-brand">CliniFlow</span></h4>
+          <p>خلفية عملية في القطاع الطبي، مع خبرة فعلية في إعلانات <span class="ltr">Meta</span> للرعاية الطبية وبناء أنظمة التشغيل والأتمتة للعيادات في مصر.</p>
+        </div>
+
+        <div class="wa-card">
+          <div class="wa-card-txt"><strong>تفضّل تسأل سؤال سريع الأول قبل ما تحجز؟</strong> ابعتلي مباشرة على واتساب وهرد عليك بنفسي:</div>
+          <a href="#" class="btn btn-wa js-wa-link" target="_blank" rel="noopener" style="width:100%;">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.42a8.225 8.225 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23-1.48 0-2.93-.39-4.19-1.15l-.3-.17-3.12.82.83-3.04-.2-.32a8.188 8.188 0 0 1-1.26-4.38c.01-4.54 3.7-8.24 8.25-8.24m4.52 10.22c-.25-.12-1.47-.72-1.7-.81-.23-.08-.39-.12-.56.13-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.39-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.15.17-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07s.89 2.4 1.01 2.56c.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.07-.1-.23-.17-.48-.29z"/></svg>
+            تواصل معايا على واتساب
+          </a>
+        </div>
       </div>
 
-      <div class="book-box" id="bookingContainer">
-        <h3 style="font-size:1.2rem; margin-bottom:4px;">ثبّت ميعاد الـ 15 دقيقة دلوقتي</h3>
-        <p style="font-size:0.81rem; color:var(--muted); margin-bottom:14px;">اختار الوقت المناسب ليك وهيفتح واتساب برسالة تأكيد جاهزة.</p>
-        <form onsubmit="submitBooking(event)">
-          <div class="field">
-            <label for="fClinic">اسم العيادة / الدكتور</label>
-            <input type="text" id="fClinic" placeholder="مثال: عيادة د. كريم للأسنان" required />
-          </div>
-          <div class="field">
-            <label for="fSpec">التخصص</label>
-            <select id="fSpec">
-              <option value="أسنان / زراعة / تجميل">أسنان / زراعة / تجميل</option>
-              <option value="جلدية وليزر">جلدية وليزر</option>
-              <option value="تجميل غير جراحي">تجميل غير جراحي</option>
-              <option value="مركز طبي متكامل">مركز طبي متكامل</option>
-              <option value="أخرى">أخرى</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="fPkg">الباقة الأقرب ليك</label>
-            <select id="fPkg">
-              <option value="CliniFlow Core (5,000 ج.م — إطلاق)" selected>CliniFlow Core — 5,000 ج.م/ش (عرض أول 3 عيادات بدل 6,500)</option>
-              <option value="Revenue Engine (11,500 ج.م)">Revenue Engine — 11,500 ج.م/ش (مضاعفة الإيرادات)</option>
-              <option value="Clinic OS (16,000 ج.م)">Clinic OS — 16,000 ج.م/ش (حتى فرعين)</option>
-              <option value="حملة إنعاش مرضى قدامى (4,000 ج.م)">حملة إنعاش مرضى قدامى (4,000 ج.م لمرة واحدة)</option>
-            </select>
-          </div>
-          <div class="field">
-            <label>الوقت المفضّل (بتوقيت مصر)</label>
-            <div class="slot-grid">
-              <button type="button" class="slot-btn" onclick="pickSlot('2:00 – 4:30 عصراً', this)">2:00 – 4:30 م</button>
-              <button type="button" class="slot-btn active" onclick="pickSlot('6:00 – 8:00 مساءً', this)">6:00 – 8:00 م</button>
-              <button type="button" class="slot-btn" onclick="pickSlot('8:30 – 10:30 مساءً', this)">8:30 – 10:30 م</button>
-            </div>
-          </div>
-          <button type="submit" class="btn btn-amber" style="width:100%; margin-top:6px; padding:13px;">أكّد ميعاد Google Meet على واتساب ←</button>
-        </form>
-        <div style="text-align:center; font-size:0.76rem; color:var(--muted); margin-top:10px;">
-          أو ابعتلنا مباشرة على واتساب: <strong class="ltr js-phone-display" style="color:var(--ink);"></strong>
-        </div>
-      </div>
+      <div class="book-box" id="bookingContainer"></div>
     </div>
   </section>
 
   <footer>
     <div class="container">
-      <strong class="js-brand">CliniFlow</strong> · <span class="js-founder">أحمد الشرقاوي</span> — أنظمة تشغيل ونمو العيادات في مصر · واتساب: <a class="ltr js-phone-display js-wa-link" href="#" target="_blank" rel="noopener" style="color:var(--teal); font-weight:700; text-decoration:underline;"></a>
+      <strong class="js-brand">CliniFlow</strong> · <span class="js-founder">أحمد الشرقاوي</span> — أنظمة تشغيل ونمو العيادات في مصر
     </div>
   </footer>
 
-  <a href="#book" class="wa-float">💬 احجز 15 دقيقة</a>
+  <!-- Real Floating WhatsApp Button -->
+  <a href="#" class="wa-float js-wa-link" target="_blank" rel="noopener" aria-label="تواصل على واتساب">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.42a8.225 8.225 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23-1.48 0-2.93-.39-4.19-1.15l-.3-.17-3.12.82.83-3.04-.2-.32a8.188 8.188 0 0 1-1.26-4.38c.01-4.54 3.7-8.24 8.25-8.24m4.52 10.22c-.25-.12-1.47-.72-1.7-.81-.23-.08-.39-.12-.56.13-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.39-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.15.17-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07s.89 2.4 1.01 2.56c.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.07-.1-.23-.17-.48-.29z"/></svg>
+    تواصل على واتساب
+  </a>
 
   <script>
-    /* =========================================================================
-       إعدادات الصفحة (عدّل هنا بس في مكان واحد — وباقي الصفحة بتتحدث تلقائي!)
-       ========================================================================= */
     const CONFIG = {
       brandName: "CliniFlow",
       founderName: "أحمد الشرقاوي",
-      whatsappNumber: "201017854522",  // رقم الواتساب بكود الدولة بدون +
-      demoVideoUrl: "https://youtu.be/lDAISwV6UTw",                // رابط فيديو الديمو (YouTube / Loom / MP4)
-      bookingUrl: "https://cal.com/ahmed-alsharqawy/cliniflow-demo", // رابط Cal.com (نافذة حجز 48 ساعة للأمام فقط)
-      remainingLaunchSlots: 3          // المقاعد المتبقية من عرض التجهيز 0 ج.م (أول 3 عيادات فقط)
+      whatsappNumber: "201017854522",
+      demoVideoUrl: "https://youtu.be/lDAISwV6UTw",
+      bookingUrl: "https://cal.com/ahmed-alsharqawy/cliniflow-demo",
+      remainingLaunchSlots: 3
     };
 
-    let chosenSlot = "6:00 – 8:00 مساءً";
-    let botActive = true;
-
-    function fmtPhone(num) {
-      const c = (num || "").replace(/\D/g, "");
-      if (c.startsWith("20") && c.length === 12) return `+20 ${c.slice(2,4)} ${c.slice(4,8)} ${c.slice(8)}`;
-      return c ? "+" + c : "";
-    }
+    const WA_ICON_SVG = `<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.42a8.225 8.225 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23-1.48 0-2.93-.39-4.19-1.15l-.3-.17-3.12.82.83-3.04-.2-.32a8.188 8.188 0 0 1-1.26-4.38c.01-4.54 3.7-8.24 8.25-8.24m4.52 10.22c-.25-.12-1.47-.72-1.7-.81-.23-.08-.39-.12-.56.13-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.39-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.15.17-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07s.89 2.4 1.01 2.56c.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.07-.1-.23-.17-.48-.29z"/></svg>`;
 
     function parseVideoSource(url) {
       if (!url) return null;
@@ -923,165 +615,59 @@
           : `autoplay=1&mute=1&playsinline=1&rel=0&modestbranding=1&loop=1&playlist=${id}`;
         const iframe = `<iframe src="https://www.youtube.com/embed/${id}?${params}" title="CliniFlow Demo" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
         const unmuteBtn = withSound ? "" : `
-          <button type="button" class="unmute-overlay" onclick="startDemoVideo()" aria-label="تشغيل الصوت من البداية">
+          <button type="button" class="unmute-overlay" onclick="enableSound()" aria-label="تشغيل الصوت من البداية">
             <span class="unmute-pill">🔊 اضغط لتشغيل الصوت من البداية</span>
           </button>`;
         stage.innerHTML = poster + iframe + unmuteBtn;
       } else if (parsed.type === "video") {
         const attrs = withSound ? "controls autoplay playsinline" : "controls autoplay muted loop playsinline";
         const unmuteBtn = withSound ? "" : `
-          <button type="button" class="unmute-overlay" onclick="startDemoVideo()" aria-label="تشغيل الصوت من البداية">
+          <button type="button" class="unmute-overlay" onclick="enableSound()" aria-label="تشغيل الصوت من البداية">
             <span class="unmute-pill">🔊 اضغط لتشغيل الصوت من البداية</span>
           </button>`;
         stage.innerHTML = `<video src="${parsed.src}" ${attrs}></video>${unmuteBtn}`;
-      } else if (parsed.type === "loom") {
-        const src = `https://www.loom.com/embed/${parsed.id}?autoplay=1${withSound ? "" : "&muted=1"}`;
-        stage.innerHTML = `<iframe src="${src}" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
       } else {
         stage.innerHTML = `<iframe src="${parsed.src}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
       }
     }
 
-    function startDemoVideo() {
+    function enableSound() {
       renderDemoVideo(true);
-      const shell = document.getElementById("videoShell");
-      if (shell) shell.scrollIntoView({ behavior: "smooth", block: "center" });
     }
 
-    function switchTab(idx, btn) {
-      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-      document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
-      btn.classList.add("active");
-      document.getElementById("tab" + idx).classList.add("active");
-    }
-
-    function toggleBotState() {
-      botActive = !botActive;
-      const btn = document.getElementById("botToggleBtn");
-      const msg = document.getElementById("botToggleMsg");
-      if (botActive) {
-        btn.className = "toggle-pill on";
-        btn.textContent = "● الرد الذكي شغال (اضغط للإيقاف)";
-        msg.textContent = "تسلمي يا أستاذة مريم ✨ وصل الإيصال وحوّلته فوراً للاستقبال للمراجعة وتأكيد الميعاد مع حضرتك.";
-      } else {
-        btn.className = "toggle-pill off";
-        btn.textContent = "⏸ الرد البشري شغال (بيد الاستقبال)";
-        msg.textContent = "[سارة — الاستقبال]: أهلاً بيكي يا أستاذة مريم، أكدنا التحويل وميعاد حضرتك يوم التلات 8 م. نورتينا!";
-      }
-    }
-
-    function applyPreset(val, leads, cpl, book, btn) {
-      document.querySelectorAll(".preset-btn").forEach(b => b.classList.remove("active"));
-      if (btn) btn.classList.add("active");
-      document.getElementById("inVal").value = val;
-      document.getElementById("inLeads").value = leads;
-      document.getElementById("inCPL").value = cpl;
-      document.getElementById("inBook").value = book;
-      calcROI();
-    }
-
-    function fmt(n) { return Math.round(n).toLocaleString("en-US"); }
-
-    function calcROI() {
-      const leads = +document.getElementById("inLeads").value;
-      const cpl   = +document.getElementById("inCPL").value;
-      const leak  = +document.getElementById("inLeak").value / 100;
-      const book  = +document.getElementById("inBook").value;
-      const ns    = +document.getElementById("inNS").value / 100;
-      const val   = +document.getElementById("inVal").value;
-
-      document.getElementById("outLeads").textContent = fmt(leads) + " ليد";
-      document.getElementById("outCPL").textContent   = fmt(cpl) + " ج.م";
-      document.getElementById("outLeak").textContent  = Math.round(leak * 100) + "%";
-      document.getElementById("outBook").textContent  = fmt(book) + " حجز";
-      document.getElementById("outNS").textContent    = Math.round(ns * 100) + "%";
-      document.getElementById("outVal").textContent   = fmt(val) + " ج.م";
-
-      // 1. Loss-First (wasted ad spend at CPL only — no double counting)
-      const adSpend     = leads * cpl;
-      const leakedLeads = Math.round(leads * leak);
-      const wastedAd    = leakedLeads * cpl;
-      const noshowCnt   = Math.round(book * ns);
-      const lostNSRev   = noshowCnt * val;
-      const totalLossMo = wastedAd + lostNSRev;
-      const totalLossYr = totalLossMo * 12;
-
-      document.getElementById("resLoss").textContent     = fmt(totalLossMo) + " ج.م / شهر";
-      document.getElementById("resLossYr").textContent   = `يعني ≈ ${fmt(totalLossYr)} ج.م في السنة · من إعلانات ${fmt(adSpend)} ج.م/ش`;
-      document.getElementById("lblWastedAd").textContent = `إعلان ${fmt(leakedLeads)} ليد متسرب (CPL)`;
-      document.getElementById("resWastedAd").textContent = fmt(wastedAd) + " ج.م";
-      document.getElementById("lblLostNS").textContent   = `${fmt(noshowCnt)} موعد غياب (No-Show)`;
-      document.getElementById("resLostNS").textContent   = fmt(lostNSRev) + " ج.م";
-
-      // 2. Conservative recovery (Growth = 5,000 EGP/mo)
-      const recLeads = Math.round(leakedLeads * 0.05);
-      const savedNS  = Math.round(noshowCnt * 0.25);
-      const cases    = recLeads + savedNS;
-      const rev      = cases * val;
-      const fee      = 5000;
-      const net      = rev - fee;
-      const mult     = (rev / fee).toFixed(1);
-      const be       = Math.ceil(fee / val);
-      const beTxt    = be === 1 ? "حالة واحدة بس" : (be === 2 ? "حالتين بس" : be + " حالات بس");
-
-      document.getElementById("resRev").textContent   = fmt(rev) + " ج.م / شهر";
-      document.getElementById("resCases").textContent = `≈ ${fmt(cases)} حالة في الشهر (${recLeads} متابعة + ${savedNS} حماية غياب)`;
-      document.getElementById("resNet").textContent   = (net >= 0 ? "+" : "") + fmt(net) + " ج.م";
-      document.getElementById("resMult").textContent  = mult + "×";
-      document.getElementById("resBE").textContent    = beTxt;
-    }
-
-    function toggleFaq(btn) { btn.parentElement.classList.toggle("open"); }
-
-    function selectPkg(val) {
-      const sel = document.getElementById("fPkg");
-      if (sel) sel.value = val;
-    }
-
-    function pickSlot(slot, btn) {
-      chosenSlot = slot;
-      document.querySelectorAll(".slot-btn").forEach(b => b.classList.remove("active"));
-      if (btn) btn.classList.add("active");
-    }
-
-    function submitBooking(e) {
-      e.preventDefault();
-      const clinic = document.getElementById("fClinic").value.trim();
-      const spec   = document.getElementById("fSpec").value;
-      const pkg    = document.getElementById("fPkg").value;
-      const first  = CONFIG.founderName.split(" ")[0] || "أحمد";
-      const msg = `أهلاً يا ${first}، حابب أحجز 15 دقيقة تجربة لايف على Google Meet لـ ${CONFIG.brandName} على أسئلة عيادتي.\n• العيادة / الدكتور: ${clinic}\n• التخصص: ${spec}\n• الباقة الأقرب: ${pkg}\n• الوقت المفضّل: ${chosenSlot}`;
-      window.open(`https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+    function toggleFaq(btn) {
+      btn.parentElement.classList.toggle("open");
     }
 
     (function init() {
-      document.title = `${CONFIG.brandName} — وقّف تسريب حجوزات عيادتك على واتساب 24/7`;
       const first = CONFIG.founderName.split(" ")[0] || CONFIG.founderName;
-      const phDisp = fmtPhone(CONFIG.whatsappNumber);
+      const waDirectUrl = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(`أهلاً يا ${first}، شفت صفحة ${CONFIG.brandName} وحابب أستفسر عن النظام لعيادتي.`)}`;
+
+      document.title = `${CONFIG.brandName} — وقّف تسريب حجوزات عيادتك على واتساب 24/7`;
       document.querySelectorAll(".js-brand").forEach(el => el.textContent = CONFIG.brandName);
       document.querySelectorAll(".js-founder").forEach(el => el.textContent = CONFIG.founderName);
-      document.querySelectorAll(".js-founder-first").forEach(el => el.textContent = first);
-      document.querySelectorAll(".js-phone-display").forEach(el => el.textContent = phDisp);
       document.querySelectorAll(".js-slots").forEach(el => el.textContent = CONFIG.remainingLaunchSlots);
-
-      const waDirectUrl = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(`أهلاً يا ${first}، حابب أستفسر عن ${CONFIG.brandName} لعيادتي.`)}`;
       document.querySelectorAll(".js-wa-link").forEach(el => el.href = waDirectUrl);
 
-      // تشغيل الفيديو تلقائياً فور فتح الموقع (بصوت مكتوم لتوافق جميع المتصفحات مع زر تشغيل الصوت)
+      // تشغيل تلقائي صامت مع زر صوت نابض في منتصف الفيديو لضمان العمل على جميع متصفحات الموبايل
       renderDemoVideo(false);
 
-      if (CONFIG.bookingUrl && CONFIG.bookingUrl.trim()) {
-        const bUrl = CONFIG.bookingUrl.trim();
+      const bUrl = (CONFIG.bookingUrl || "").trim();
+      if (bUrl) {
         const embedSrc = bUrl.includes("?") ? `${bUrl}&embed=true` : `${bUrl}?embed=true`;
         document.getElementById("bookingContainer").innerHTML =
-          `<h3 style="font-size:1.18rem; margin-bottom:10px;">اختار الميعاد المناسب مباشرة (15 دقيقة على Google Meet)</h3>
-           <iframe src="${embedSrc}" style="width:100%; height:560px; border:0; border-radius:12px;"></iframe>
-           <div style="text-align:center; margin-top:10px; font-size:0.78rem; color:var(--muted);">
-             لو المواعيد مش ظاهرة داخل المتصفح، <a href="${bUrl}" target="_blank" rel="noopener" style="color:var(--teal); font-weight:800; text-decoration:underline;">افتح صفحة الحجز مباشرة من هنا ←</a>
-             <div style="margin-top:6px;">أو تواصل مباشرة على واتساب: <a href="${waDirectUrl}" target="_blank" rel="noopener" class="ltr" style="color:var(--ink); font-weight:800; text-decoration:underline;">${phDisp}</a></div>
+          `<h3 style="font-size:1.12rem; margin-bottom:10px; color:var(--ink);">اختار الميعاد المناسب مباشرة (15 دقيقة على Google Meet)</h3>
+           <iframe src="${embedSrc}" style="width:100%; height:520px; border:0; border-radius:12px;"></iframe>
+           <div style="text-align:center; margin-top:12px; font-size:0.78rem; color:var(--muted);">
+             لو المواعيد مش ظاهرة داخل المتصفح، <a href="${bUrl}" target="_blank" rel="noopener" style="color:var(--teal); font-weight:800; text-decoration:underline;">افتح صفحة الحجز مباشرة ←</a>
+           </div>
+           <div style="margin-top:12px; padding-top:12px; border-top:1px dashed var(--border);">
+             <a href="${waDirectUrl}" target="_blank" rel="noopener" class="btn btn-wa-outline" style="width:100%; padding:10px 16px; font-size:0.86rem;">
+               ${WA_ICON_SVG}
+               أو تواصل معايا مباشرة على واتساب
+             </a>
            </div>`;
       }
-      calcROI();
     })();
   </script>
 </body>
